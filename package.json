@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "supabase": "^2.84.7"
+  }
+}
