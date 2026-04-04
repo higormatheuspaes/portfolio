@@ -4,6 +4,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
+import { Menu } from 'lucide-react'
+import { useState } from 'react'
 import type { User } from '@supabase/supabase-js'
 
 const links = [
@@ -16,7 +20,7 @@ const links = [
   { href: '/dashboard/contact', label: 'Contato' },
 ]
 
-export default function Sidebar({ user }: { user: User }) {
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
   const router = useRouter()
 
@@ -27,10 +31,10 @@ export default function Sidebar({ user }: { user: User }) {
   }
 
   return (
-    <aside className="w-56 min-h-screen bg-background border-r flex flex-col p-4">
+    <div className="flex flex-col h-full p-4">
       <div className="flex items-center gap-2 mb-8">
         <div className="w-8 h-8 rounded-md bg-secondary flex items-center justify-center text-sm font-medium">
-          {user.email?.[0].toUpperCase()}
+          H
         </div>
         <span className="text-sm font-medium">Admin</span>
       </div>
@@ -40,6 +44,7 @@ export default function Sidebar({ user }: { user: User }) {
           <Link
             key={link.href}
             href={link.href}
+            onClick={onNavigate}
             className={`px-3 py-2 rounded-md text-sm transition-colors ${
               pathname === link.href
                 ? 'bg-secondary text-primary font-medium'
@@ -57,6 +62,38 @@ export default function Sidebar({ user }: { user: User }) {
       >
         Sair
       </button>
-    </aside>
+    </div>
+  )
+}
+
+export default function Sidebar({ user }: { user: User }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      {/* Desktop */}
+      <aside className="hidden md:flex w-56 min-h-screen bg-card border-r flex-col">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-10 flex items-center gap-3 px-4 py-3 bg-card border-b">
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Menu className="w-5 h-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-56 p-0">
+            <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
+            <SidebarContent onNavigate={() => setOpen(false)} />
+          </SheetContent>
+        </Sheet>
+        <span className="text-sm font-medium">Admin</span>
+      </div>
+
+      {/* Spacer mobile */}
+      <div className="md:hidden h-14" />
+    </>
   )
 }

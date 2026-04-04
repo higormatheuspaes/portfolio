@@ -16,7 +16,7 @@ export default async function DashboardLayout({
   return (
     <div className="flex min-h-screen">
       <Sidebar user={user} />
-      <main className="flex-1 p-8 bg-muted/30">
+      <main className="flex-1 p-8 bg-muted/30 md:mt-0 mt-14">
         {children}
       </main>
       <Toaster />

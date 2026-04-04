@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   return (
     <div>
       <h1 className="text-2xl font-medium mb-6">Visão geral</h1>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
           <Card key={card.title}>
             <CardHeader className="pb-2">
