@@ -1,4 +1,6 @@
-  type Technology = {
+ import TechIcon from '@/components/tech-icon'
+
+ type Technology = {
     id: string
     name: string
     icon: string
@@ -95,20 +97,10 @@
             justifyContent: 'center',
           }}>
             {technologies.map((tech) => (
-              <span
-                key={tech.id}
-                style={{
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '999px',
-                  padding: '4px 14px',
-                  fontSize: '12px',
-                  color: 'var(--text-muted)',
-                  fontFamily: 'var(--font-mono)',
-                }}
-              >
-                {tech.name}
-              </span>
+            <span key={tech.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '999px', padding: '4px 14px', fontSize: '12px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <TechIcon name={tech.name} size={14} />
+              {tech.name}
+            </span>
             ))}
           </div>
         </div>

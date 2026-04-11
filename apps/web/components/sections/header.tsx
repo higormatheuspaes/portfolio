@@ -34,7 +34,7 @@ export default function Header() {
       left: 0,
       right: 0,
       zIndex: 100,
-      background: scrolled ? 'rgba(13,14,17,0.95)' : 'transparent',
+      background: 'rgba(13,14,17,0.95)',
       backdropFilter: scrolled ? 'blur(10px)' : 'none',
       borderBottom: scrolled ? '1px solid var(--border)' : 'none',
       padding: '16px 24px',
@@ -42,9 +42,9 @@ export default function Header() {
       alignItems: 'center',
       justifyContent: 'space-between',
     }}>
-      <div style={{ fontFamily: 'var(--font-title)', fontSize: '20px', fontWeight: 700, color: 'var(--text)' }}>
+      <a href="/" style={{ fontFamily: 'var(--font-title)', fontSize: '20px', fontWeight: 700, color: 'var(--text)', textDecoration: 'none' }}>
         Higor<span style={{ color: 'var(--purple)' }}>.</span>
-      </div>
+      </a>
 
       {!isMobile && (
         <nav style={{ display: 'flex', gap: '32px' }}>

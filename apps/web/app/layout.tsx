@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" style={{ scrollBehavior: 'smooth' }}>
       <body className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`}>
         {children}
       </body>

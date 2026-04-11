@@ -8,6 +8,63 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const TECHNOLOGIES = [
+  { name: 'HTML', icon: 'Html5' },
+  { name: 'CSS', icon: 'Css3' },
+  { name: 'JavaScript', icon: 'Javascript' },
+  { name: 'TypeScript', icon: 'Typescript' },
+  { name: 'React', icon: 'React' },
+  { name: 'Next.js', icon: 'Nextdotjs' },
+  { name: 'Vue.js', icon: 'Vuedotjs' },
+  { name: 'Angular', icon: 'Angular' },
+  { name: 'Svelte', icon: 'Svelte' },
+  { name: 'Node.js', icon: 'Nodedotjs' },
+  { name: 'Express', icon: 'Express' },
+  { name: 'NestJS', icon: 'Nestjs' },
+  { name: 'PHP', icon: 'Php' },
+  { name: 'Laravel', icon: 'Laravel' },
+  { name: 'Python', icon: 'Python' },
+  { name: 'Django', icon: 'Django' },
+  { name: 'FastAPI', icon: 'Fastapi' },
+  { name: 'Java', icon: 'Java' },
+  { name: 'Spring', icon: 'Spring' },
+  { name: 'Go', icon: 'Go' },
+  { name: 'Rust', icon: 'Rust' },
+  { name: 'PostgreSQL', icon: 'Postgresql' },
+  { name: 'MySQL', icon: 'Mysql' },
+  { name: 'MongoDB', icon: 'Mongodb' },
+  { name: 'Redis', icon: 'Redis' },
+  { name: 'SQLite', icon: 'Sqlite' },
+  { name: 'Supabase', icon: 'Supabase' },
+  { name: 'Firebase', icon: 'Firebase' },
+  { name: 'Prisma', icon: 'Prisma' },
+  { name: 'GraphQL', icon: 'Graphql' },
+  { name: 'Docker', icon: 'Docker' },
+  { name: 'Kubernetes', icon: 'Kubernetes' },
+  { name: 'AWS', icon: 'Amazonaws' },
+  { name: 'Google Cloud', icon: 'Googlecloud' },
+  { name: 'Vercel', icon: 'Vercel' },
+  { name: 'Netlify', icon: 'Netlify' },
+  { name: 'Git', icon: 'Git' },
+  { name: 'GitHub', icon: 'Github' },
+  { name: 'GitLab', icon: 'Gitlab' },
+  { name: 'Linux', icon: 'Linux' },
+  { name: 'Tailwind CSS', icon: 'Tailwindcss' },
+  { name: 'Bootstrap', icon: 'Bootstrap' },
+  { name: 'Sass', icon: 'Sass' },
+  { name: 'Figma', icon: 'Figma' },
+  { name: 'Jest', icon: 'Jest' },
+  { name: 'Vite', icon: 'Vite' },
+  { name: 'Webpack', icon: 'Webpack' },
+]
 
 type Technology = {
   id: string
@@ -38,8 +95,7 @@ export default function ProfileForm({ profile, technologies }: Props) {
   })
   const [avatarFile, setAvatarFile] = useState<File | null>(null)
   const [loading, setLoading] = useState(false)
-  const [techs, setTechs] = useState<Omit<Technology, 'id'>[]>(technologies)
-  const [newTech, setNewTech] = useState({ name: '', icon: '' })
+  const [selectedTech, setSelectedTech] = useState('')
 
   async function handleSaveProfile() {
     setLoading(true)
@@ -79,12 +135,15 @@ export default function ProfileForm({ profile, technologies }: Props) {
   }
 
   async function handleAddTech() {
-    if (!newTech.name) return
+    if (!selectedTech) return
+    const tech = TECHNOLOGIES.find((t) => t.name === selectedTech)
+    if (!tech) return
+
     const supabase = createClient()
-    const { error } = await supabase.from('technologies').insert(newTech)
+    const { error } = await supabase.from('technologies').insert({ name: tech.name, icon: tech.icon })
     if (error) { toast.error('Erro ao adicionar tecnologia'); return }
     toast.success('Tecnologia adicionada!')
-    setNewTech({ name: '', icon: '' })
+    setSelectedTech('')
     window.location.reload()
   }
 
@@ -142,18 +201,21 @@ export default function ProfileForm({ profile, technologies }: Props) {
             ))}
           </div>
           <div className="flex gap-2">
-            <Input
-              placeholder="Nome da tecnologia"
-              value={newTech.name}
-              onChange={(e) => setNewTech({ ...newTech, name: e.target.value })}
-            />
-            <Input
-              placeholder="Ícone"
-              value={newTech.icon}
-              onChange={(e) => setNewTech({ ...newTech, icon: e.target.value })}
-              className="w-32"
-            />
-            <Button onClick={handleAddTech} variant="outline">Adicionar</Button>
+            <Select value={selectedTech} onValueChange={setSelectedTech}>
+              <SelectTrigger className="flex-1">
+                <SelectValue placeholder="Selecione uma tecnologia" />
+              </SelectTrigger>
+              <SelectContent>
+                {TECHNOLOGIES.filter((t) => !technologies.find((tech) => tech.name === t.name)).map((t) => (
+                  <SelectItem key={t.name} value={t.name}>
+                    {t.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button onClick={handleAddTech} variant="outline" disabled={!selectedTech}>
+              Adicionar
+            </Button>
           </div>
         </CardContent>
       </Card>
