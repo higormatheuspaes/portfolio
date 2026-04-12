@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Asap, Inconsolata, Maven_Pro } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
 const asap = Asap({
@@ -34,6 +35,7 @@ export default function RootLayout({
     <html lang="pt-BR" style={{ scrollBehavior: 'smooth' }}>
       <body className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`}>
         {children}
+        <Analytics />
       </body>
     </html>
   )
