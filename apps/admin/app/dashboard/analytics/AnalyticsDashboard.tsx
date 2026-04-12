@@ -293,7 +293,7 @@ function WorldMap({ countries: countriesProp }: { countries: Metric[] | null }) 
           return v > 0 ? `${name}: ${v} visitante(s)` : name
         })
     }).catch(console.error)
-  }, [countries])
+  }, [countriesProp])
 
   return (
     <div className="rounded-xl border bg-card p-5">
