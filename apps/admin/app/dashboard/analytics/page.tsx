@@ -1,4 +1,3 @@
-// app/(admin)/analytics/page.tsx
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import AnalyticsDashboard from './AnalyticsDashboard'
@@ -30,18 +29,17 @@ export default async function AnalyticsPage() {
   const base = `/websites/${websiteId}`
   const range = `startAt=${start}&endAt=${end}`
 
-  const [stats, pageviews, active, pages, referrers, channels, browsers, os, devices, countries] =
+  const [stats, pageviews, active, browsers, os, devices, countries, regions, cities] =
     await Promise.all([
       fetchUmami(`${base}/stats?${range}`),
       fetchUmami(`${base}/pageviews?${range}&unit=day&timezone=America/Sao_Paulo`),
       fetchUmami(`${base}/active`),
-      fetchUmami(`${base}/metrics?${range}&type=path&limit=10`),
-      fetchUmami(`${base}/metrics?${range}&type=referrer&limit=10`),
-      fetchUmami(`${base}/metrics?${range}&type=channel&limit=10`),
       fetchUmami(`${base}/metrics?${range}&type=browser&limit=10`),
       fetchUmami(`${base}/metrics?${range}&type=os&limit=10`),
       fetchUmami(`${base}/metrics?${range}&type=device&limit=10`),
       fetchUmami(`${base}/metrics?${range}&type=country&limit=10`),
+      fetchUmami(`${base}/metrics?${range}&type=region&limit=10`),
+      fetchUmami(`${base}/metrics?${range}&type=city&limit=10`),
     ])
 
   return (
@@ -49,13 +47,12 @@ export default async function AnalyticsPage() {
       stats={stats}
       pageviews={pageviews}
       active={active}
-      pages={pages}
-      referrers={referrers}
-      channels={channels}
       browsers={browsers}
       os={os}
       devices={devices}
       countries={countries}
+      regions={regions}
+      cities={cities}
     />
   )
 }
