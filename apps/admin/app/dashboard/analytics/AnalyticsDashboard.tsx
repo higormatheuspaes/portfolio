@@ -57,16 +57,59 @@ function bounceRate(bounces: number, visits: number) {
   return `${Math.round((bounces / visits) * 100)}%`
 }
 
-function fmtDate(d: unknown) {
+function fmtDate(d: unknown, rangeDays?: number) {
   const str = String(d ?? '')
   try {
     const parsed = parseISO(str)
-    // Se tiver hora no dado, mostra hora
-    if (str.includes('T') || str.length > 10) {
-      return format(parsed, 'HH:mm', { locale: ptBR })
-    }
+    if (rangeDays === 1) return format(parsed, 'HH:mm', { locale: ptBR })
+    if (rangeDays === 365) return format(parsed, 'MMM/yy', { locale: ptBR })
     return format(parsed, 'dd/MM', { locale: ptBR })
   } catch { return str }
+}
+
+function generateSlots(rangeDays: number): string[] {
+  const now = new Date()
+
+  if (rangeDays === 1) {
+    return Array.from({ length: 24 }, (_, i) => {
+      const d = new Date()
+      d.setHours(i, 0, 0, 0)
+      return d.toISOString()
+    })
+  }
+
+  if (rangeDays <= 90) {
+    return Array.from({ length: rangeDays }, (_, i) => {
+      const d = new Date()
+      d.setDate(now.getDate() - (rangeDays - 1) + i)
+      d.setHours(0, 0, 0, 0)
+      return d.toISOString().split('T')[0]
+    })
+  }
+
+  // 12 meses
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date()
+    d.setMonth(now.getMonth() - 11 + i)
+    d.setDate(1)
+    d.setHours(0, 0, 0, 0)
+    return d.toISOString().split('T')[0]
+  })
+}
+
+function matchSlot(sessionDate: string, slot: string, rangeDays: number): boolean {
+  const s = new Date(sessionDate)
+  const sl = new Date(slot)
+
+  if (rangeDays === 1) {
+    return s.getHours() === sl.getHours()
+  }
+
+  if (rangeDays <= 90) {
+    return s.toISOString().split('T')[0] === slot
+  }
+
+  return s.getFullYear() === sl.getFullYear() && s.getMonth() === sl.getMonth()
 }
 
 function OnlineBadge({ count }: { count: number }) {
@@ -167,22 +210,15 @@ const chartConfig = {
   Visitantes: { label: 'Visitantes', color: '#3b82f6' },
 }
 
-function AreaChartSection({ data }: {
-  
+function AreaChartSection({ data, rangeDays }: {
   data: { pageviews: { x: string; y: number }[]; sessions: { x: string; y: number }[] }
-  }) {
-  const allHours = Array.from({ length: 24 }, (_, i) => {
-    const d = new Date()
-    d.setHours(i, 0, 0, 0)
-    return d.toISOString()
+  rangeDays: number
+}) {
+  const slots = generateSlots(rangeDays)
+  const merged = slots.map((slot) => {
+    const found = data.sessions.find((s) => matchSlot(s.x, slot, rangeDays))
+    return { date: slot, Visitantes: found?.y ?? 0 }
   })
-  const merged = allHours.map((hour) => {
-    const found = data.sessions.find((s) => {
-      return new Date(s.x).getHours() === new Date(hour).getHours()
-    })
-    return { date: hour, Visitantes: found?.y ?? 0 }
-  })
-
 
   return (
     <div className="rounded-xl border bg-card p-5">
@@ -190,9 +226,20 @@ function AreaChartSection({ data }: {
       <ChartContainer config={chartConfig} className="h-[200px] w-full">
         <BarChart data={merged} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="date" tickFormatter={fmtDate} axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
+          <XAxis
+            dataKey="date"
+            tickFormatter={(d) => fmtDate(d, rangeDays)}
+            axisLine={false}
+            tickLine={false}
+            tick={{ fontSize: 11 }}
+            interval="preserveStartEnd"
+          />
           <YAxis axisLine={false} tickLine={false} allowDecimals={false} tick={{ fontSize: 11 }} />
-          <ChartTooltip content={<ChartTooltipContent />} labelFormatter={fmtDate} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}/>
+          <ChartTooltip
+            content={<ChartTooltipContent />}
+            labelFormatter={(d) => fmtDate(d, rangeDays)}
+            cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}
+          />
           <Bar dataKey="Visitantes" fill="var(--color-Visitantes)" radius={[4, 4, 0, 0]} maxBarSize={40} />
         </BarChart>
       </ChartContainer>
@@ -210,7 +257,8 @@ export default function AnalyticsDashboard({ stats, pageviews, active, browsers,
     startTransition(() => {
       router.push(`?range=${days}`)
     })
-}
+  }
+
   const totalVisitors = stats?.visitors ?? 0
 
   return (
@@ -225,6 +273,7 @@ export default function AnalyticsDashboard({ stats, pageviews, active, browsers,
         <DateFilter selected={rangeDays} onChange={handleRangeChange} />
 
         <Separator />
+
         <div className={`space-y-4 ${isPending ? 'opacity-50 pointer-events-none transition-opacity' : 'transition-opacity'}`}>
           {stats ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -238,7 +287,7 @@ export default function AnalyticsDashboard({ stats, pageviews, active, browsers,
             <p className="text-sm text-muted-foreground">Não foi possível carregar os dados.</p>
           )}
 
-          {pageviews && <AreaChartSection data={pageviews} />}
+          {pageviews && <AreaChartSection data={pageviews} rangeDays={rangeDays} />}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl border bg-card p-5">
