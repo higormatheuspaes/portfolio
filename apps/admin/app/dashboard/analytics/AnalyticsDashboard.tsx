@@ -78,21 +78,39 @@ function generateSlots(rangeDays: number): string[] {
     })
   }
 
-  if (rangeDays <= 90) {
-    return Array.from({ length: rangeDays }, (_, i) => {
-      const d = new Date()
-      d.setDate(now.getDate() - (rangeDays - 1) + i)
+  if (rangeDays === 7) {
+    const start = new Date(now)
+    start.setDate(now.getDate() - now.getDay())
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(start)
+      d.setDate(start.getDate() + i)
       d.setHours(0, 0, 0, 0)
       return d.toISOString().split('T')[0]
     })
   }
 
+  if (rangeDays === 30) {
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
+    return Array.from({ length: daysInMonth }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth(), i + 1)
+      return d.toISOString().split('T')[0]
+    })
+  }
+
+  if (rangeDays === 90) {
+    return Array.from({ length: 3 }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() - 2 + i, 1)
+      const daysInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()
+      return Array.from({ length: daysInMonth }, (_, j) => {
+        const day = new Date(d.getFullYear(), d.getMonth(), j + 1)
+        return day.toISOString().split('T')[0]
+      })
+    }).flat()
+  }
+
   // 12 meses
   return Array.from({ length: 12 }, (_, i) => {
-    const d = new Date()
-    d.setMonth(now.getMonth() - 11 + i)
-    d.setDate(1)
-    d.setHours(0, 0, 0, 0)
+    const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1)
     return d.toISOString().split('T')[0]
   })
 }

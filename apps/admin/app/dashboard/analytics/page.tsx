@@ -17,6 +17,38 @@ async function fetchUmami(path: string) {
   return res.json()
 }
 
+function getDateRange(days: number) {
+  const now = new Date()
+  const end = Date.now()
+
+  if (days === 1) {
+    const start = new Date(now)
+    start.setHours(0, 0, 0, 0)
+    return { start: start.getTime(), end }
+  }
+
+  if (days === 7) {
+    const start = new Date(now)
+    start.setDate(now.getDate() - now.getDay()) // domingo desta semana
+    start.setHours(0, 0, 0, 0)
+    return { start: start.getTime(), end }
+  }
+
+  if (days === 30) {
+    const start = new Date(now.getFullYear(), now.getMonth(), 1)
+    return { start: start.getTime(), end }
+  }
+
+  if (days === 90) {
+    const start = new Date(now.getFullYear(), now.getMonth() - 2, 1)
+    return { start: start.getTime(), end }
+  }
+
+  // 365 - últimos 12 meses
+  const start = new Date(now.getFullYear(), now.getMonth() - 11, 1)
+  return { start: start.getTime(), end }
+}
+
 export default async function AnalyticsPage({
   searchParams,
 }: {
@@ -30,9 +62,8 @@ export default async function AnalyticsPage({
   const days = Number(rangeParam ?? 1)
 
   const websiteId = process.env.UMAMI_WEBSITE_ID
-  const end = Date.now()
-  const start = end - days * 24 * 60 * 60 * 1000
-  const unit = days === 1 ? 'hour' : 'day'
+  const { start, end } = getDateRange(days)
+  const unit = days === 1 ? 'hour' : days === 365 ? 'month' : 'day'
 
   const base = `/websites/${websiteId}`
   const range = `startAt=${start}&endAt=${end}`
