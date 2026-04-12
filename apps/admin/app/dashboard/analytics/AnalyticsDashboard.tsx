@@ -164,16 +164,15 @@ function MetricList({ data, total }: { data: Metric[] | null; total: number }) {
 
 const chartConfig = {
   Visitantes: { label: 'Visitantes', color: '#3b82f6' },
-  Visualizações: { label: 'Visualizações', color: '#93c5fd' },
 }
 
 function AreaChartSection({ data }: {
   data: { pageviews: { x: string; y: number }[]; sessions: { x: string; y: number }[] }
   }) {
-  const merged = data.pageviews.map((pv) => {
-    const sess = data.sessions.find((s) => s.x === pv.x)
-    return { date: pv.x, Visitantes: sess?.y ?? 0, Visualizações: pv.y }
-  })
+  const merged = data.sessions.map((s) => ({
+    date: s.x,
+    Visitantes: s.y,
+  }))
 
   return (
     <div className="rounded-xl border bg-card p-5">
@@ -185,7 +184,6 @@ function AreaChartSection({ data }: {
           <YAxis axisLine={false} tickLine={false} allowDecimals={false} tick={{ fontSize: 11 }} />
           <ChartTooltip content={<ChartTooltipContent />} labelFormatter={fmtDate} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}/>
           <Bar dataKey="Visitantes" fill="var(--color-Visitantes)" radius={[4, 4, 0, 0]} maxBarSize={40} />
-          <Bar dataKey="Visualizações" fill="var(--color-Visualizações)" radius={[4, 4, 0, 0]} maxBarSize={40} />
         </BarChart>
       </ChartContainer>
     </div>
