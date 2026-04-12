@@ -112,9 +112,9 @@ function PageviewsChart({ data }: {
     return { date: pv.x, Visualizações: pv.y, Visitantes: sess?.y ?? 0 }
   })
 
-  const fmt = (d: string) => {
-    try { return format(parseISO(d), 'dd/MM', { locale: ptBR }) }
-    catch { return d }
+  const fmt = (d: unknown) => {
+    try { return format(parseISO(String(d)), 'dd/MM', { locale: ptBR }) }
+    catch { return String(d ?? '') }
   }
 
   return (
