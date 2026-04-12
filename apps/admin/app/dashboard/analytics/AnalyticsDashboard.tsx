@@ -7,6 +7,7 @@ import { format, parseISO } from 'date-fns'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Separator } from '@/components/ui/separator'
 import { ptBR } from 'date-fns/locale'
+import { useRouter } from 'next/navigation'
 import {
   Users, Eye, MousePointerClick, TrendingDown, Clock,
 } from 'lucide-react'
@@ -192,12 +193,15 @@ function AreaChartSection({ data }: {
   )
 }
 
-export default function AnalyticsDashboard({
-  stats, pageviews, active,
-  browsers, os, devices,
-  countries, regions, cities,
-}: Props) {
+export default function AnalyticsDashboard({ stats, pageviews, active, browsers, os, devices, countries, regions, cities }: Props) {
+  const router = useRouter()
   const [rangeDays, setRangeDays] = useState(30)
+
+  function handleRangeChange(days: number) {
+    setRangeDays(days)
+    router.push(`?range=${days}`)
+  }
+
   const totalVisitors = stats?.visitors ?? 0
 
   return (
@@ -209,7 +213,7 @@ export default function AnalyticsDashboard({
           {active !== null && <OnlineBadge count={active?.visitors ?? 0} />}
         </div>
 
-        <DateFilter selected={rangeDays} onChange={setRangeDays} />
+        <DateFilter selected={rangeDays} onChange={handleRangeChange} />
 
         <Separator />
 

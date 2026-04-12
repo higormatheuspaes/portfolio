@@ -17,14 +17,22 @@ async function fetchUmami(path: string) {
   return res.json()
 }
 
-export default async function AnalyticsPage() {
+export default async function AnalyticsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string }>
+}) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
+  const { range: rangeParam } = await searchParams
+  const days = Number(rangeParam ?? 30)
+
   const websiteId = process.env.UMAMI_WEBSITE_ID
   const end = Date.now()
-  const start = end - 30 * 24 * 60 * 60 * 1000
+  const start = end - days * 24 * 60 * 60 * 1000
+  const unit = days === 1 ? 'hour' : 'day'
 
   const base = `/websites/${websiteId}`
   const range = `startAt=${start}&endAt=${end}`
@@ -32,7 +40,7 @@ export default async function AnalyticsPage() {
   const [stats, pageviews, active, browsers, os, devices, countries, regions, cities] =
     await Promise.all([
       fetchUmami(`${base}/stats?${range}`),
-      fetchUmami(`${base}/pageviews?${range}&unit=day&timezone=America/Sao_Paulo`),
+      fetchUmami(`${base}/pageviews?${range}&unit=${unit}&timezone=America/Sao_Paulo`),
       fetchUmami(`${base}/active`),
       fetchUmami(`${base}/metrics?${range}&type=browser&limit=10`),
       fetchUmami(`${base}/metrics?${range}&type=os&limit=10`),
