@@ -27,7 +27,7 @@ export default async function AnalyticsPage({
   if (!user) redirect('/login')
 
   const { range: rangeParam } = await searchParams
-  const days = Number(rangeParam ?? 30)
+  const days = Number(rangeParam ?? 1)
 
   const websiteId = process.env.UMAMI_WEBSITE_ID
   const end = Date.now()
