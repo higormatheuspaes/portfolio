@@ -7,6 +7,7 @@ import Experiences from '@/components/sections/experiences'
 import Services from '@/components/sections/services'
 import Contact from '@/components/sections/contact'
 import Footer from '@/components/sections/footer'
+import Reveal from '@/components/reveal'
 
 export default async function Home() {
   const supabase = await createClient()
@@ -33,11 +34,11 @@ export default async function Home() {
     <main>
       <Header />
       <Hero profile={profile} technologies={technologies ?? []} />
-      <Projects projects={projects ?? []} />
-      <Formations formations={formations ?? []} />
-      <Experiences experiences={experiences ?? []} />
-      <Services services={services ?? []} />
-      <Contact links={contactLinks ?? []} />
+      <Reveal><Projects projects={projects ?? []} /></Reveal>
+      <Reveal delay={0.3}><Formations formations={formations ?? []} /></Reveal>
+      <Reveal delay={0.3}><Experiences experiences={experiences ?? []} /></Reveal>
+      <Reveal delay={0.3}><Services services={services ?? []} /></Reveal>
+      <Reveal delay={0.3}><Contact links={contactLinks ?? []} /></Reveal>
       <Footer />
     </main>
   )
