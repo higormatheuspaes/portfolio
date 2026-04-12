@@ -167,8 +167,10 @@ const chartConfig = {
 }
 
 function AreaChartSection({ data }: {
+  
   data: { pageviews: { x: string; y: number }[]; sessions: { x: string; y: number }[] }
   }) {
+  console.log('sessions raw:', data.sessions)
   const merged = data.sessions.map((s) => ({
     date: s.x,
     Visitantes: s.y,
