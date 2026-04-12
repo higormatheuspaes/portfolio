@@ -12,6 +12,9 @@ import { Separator } from '@/components/ui/separator'
 import {
   Users, Eye, MousePointerClick, TrendingDown, Clock,
 } from 'lucide-react'
+import ptLocale from 'i18n-iso-countries/langs/pt.json'
+import isoCountries from 'i18n-iso-countries'
+isoCountries.registerLocale(ptLocale)
 
 type Metric = { x: string; y: number }
 
@@ -237,14 +240,17 @@ function AreaChartSection({
   )
 }
 
-function WorldMap({ countries }: { countries: Metric[] | null }) {
+function WorldMap({ countries: countriesProp }: { countries: Metric[] | null }) {
   const ref = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
 
     const countryVisitors: Record<string, number> = {}
-    countries?.forEach((c) => { countryVisitors[c.x] = c.y })
+    countriesProp?.forEach((c) => {
+      const name = isoCountries.getName(c.x, 'en')
+      if (name) countryVisitors[name] = c.y
+    })
     const max = Math.max(...Object.values(countryVisitors), 1)
 
     Promise.all([
@@ -314,63 +320,65 @@ export default function AnalyticsDashboard({
   const totalVisitors = stats?.visitors ?? 0
 
   return (
-    <div className="space-y-4">
+    <div className="analytics-theme">
+      <div className="space-y-4">
 
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">Analytics</h1>
-        {active !== null && <OnlineBadge count={active?.visitors ?? 0} />}
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <h1 className="text-xl font-semibold tracking-tight">Analytics</h1>
+          {active !== null && <OnlineBadge count={active?.visitors ?? 0} />}
+        </div>
+
+        <DateFilter selected={rangeDays} onChange={setRangeDays} />
+
+        <Separator />
+
+        {stats ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            <StatCard icon={Users} label="Visitantes" value={stats.visitors.toLocaleString()} delta="100%" deltaUp />
+            <StatCard icon={MousePointerClick} label="Visitas" value={stats.visits.toLocaleString()} delta="100%" deltaUp />
+            <StatCard icon={Eye} label="Visualizações" value={stats.pageviews.toLocaleString()} delta="100%" deltaUp />
+            <StatCard icon={TrendingDown} label="Taxa de rejeição" value={bounceRate(stats.bounces, stats.visits)} />
+            <StatCard icon={Clock} label="Duração média" value={fmtDuration(stats.totaltime / (stats.visits || 1))} />
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">Não foi possível carregar os dados.</p>
+        )}
+
+        {pageviews && <AreaChartSection data={pageviews} />}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-xl border bg-card p-5">
+            <p className="text-xs text-muted-foreground mb-3">Localização</p>
+            <Tabs defaultValue="countries">
+              <TabsList className="mb-4 h-8">
+                <TabsTrigger value="countries" className="text-xs h-7">Países</TabsTrigger>
+                <TabsTrigger value="regions" className="text-xs h-7">Regiões</TabsTrigger>
+                <TabsTrigger value="cities" className="text-xs h-7">Cidades</TabsTrigger>
+              </TabsList>
+              <TabsContent value="countries"><MetricList data={countries} total={totalVisitors} /></TabsContent>
+              <TabsContent value="regions"><MetricList data={regions} total={totalVisitors} /></TabsContent>
+              <TabsContent value="cities"><MetricList data={cities} total={totalVisitors} /></TabsContent>
+            </Tabs>
+          </div>
+
+          <div className="rounded-xl border bg-card p-5">
+            <p className="text-xs text-muted-foreground mb-3">Ambiente</p>
+            <Tabs defaultValue="browsers">
+              <TabsList className="mb-4 h-8">
+                <TabsTrigger value="browsers" className="text-xs h-7">Navegadores</TabsTrigger>
+                <TabsTrigger value="os" className="text-xs h-7">SO</TabsTrigger>
+                <TabsTrigger value="devices" className="text-xs h-7">Dispositivos</TabsTrigger>
+              </TabsList>
+              <TabsContent value="browsers"><MetricList data={browsers} total={totalVisitors} /></TabsContent>
+              <TabsContent value="os"><MetricList data={os} total={totalVisitors} /></TabsContent>
+              <TabsContent value="devices"><MetricList data={devices} total={totalVisitors} /></TabsContent>
+            </Tabs>
+          </div>
+        </div>
+
+        <WorldMap countries={countries} />
+
       </div>
-
-      <DateFilter selected={rangeDays} onChange={setRangeDays} />
-
-      <Separator />
-
-      {stats ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          <StatCard icon={Users} label="Visitantes" value={stats.visitors.toLocaleString()} delta="100%" deltaUp />
-          <StatCard icon={MousePointerClick} label="Visitas" value={stats.visits.toLocaleString()} delta="100%" deltaUp />
-          <StatCard icon={Eye} label="Visualizações" value={stats.pageviews.toLocaleString()} delta="100%" deltaUp />
-          <StatCard icon={TrendingDown} label="Taxa de rejeição" value={bounceRate(stats.bounces, stats.visits)} />
-          <StatCard icon={Clock} label="Duração média" value={fmtDuration(stats.totaltime / (stats.visits || 1))} />
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">Não foi possível carregar os dados.</p>
-      )}
-
-      {pageviews && <AreaChartSection data={pageviews} />}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-xs text-muted-foreground mb-3">Localização</p>
-          <Tabs defaultValue="countries">
-            <TabsList className="mb-4 h-8">
-              <TabsTrigger value="countries" className="text-xs h-7">Países</TabsTrigger>
-              <TabsTrigger value="regions" className="text-xs h-7">Regiões</TabsTrigger>
-              <TabsTrigger value="cities" className="text-xs h-7">Cidades</TabsTrigger>
-            </TabsList>
-            <TabsContent value="countries"><MetricList data={countries} total={totalVisitors} /></TabsContent>
-            <TabsContent value="regions"><MetricList data={regions} total={totalVisitors} /></TabsContent>
-            <TabsContent value="cities"><MetricList data={cities} total={totalVisitors} /></TabsContent>
-          </Tabs>
-        </div>
-
-        <div className="rounded-xl border bg-card p-5">
-          <p className="text-xs text-muted-foreground mb-3">Ambiente</p>
-          <Tabs defaultValue="browsers">
-            <TabsList className="mb-4 h-8">
-              <TabsTrigger value="browsers" className="text-xs h-7">Navegadores</TabsTrigger>
-              <TabsTrigger value="os" className="text-xs h-7">SO</TabsTrigger>
-              <TabsTrigger value="devices" className="text-xs h-7">Dispositivos</TabsTrigger>
-            </TabsList>
-            <TabsContent value="browsers"><MetricList data={browsers} total={totalVisitors} /></TabsContent>
-            <TabsContent value="os"><MetricList data={os} total={totalVisitors} /></TabsContent>
-            <TabsContent value="devices"><MetricList data={devices} total={totalVisitors} /></TabsContent>
-          </Tabs>
-        </div>
-      </div>
-
-      <WorldMap countries={countries} />
-
     </div>
   )
 }
