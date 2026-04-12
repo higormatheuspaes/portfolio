@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Asap, Inconsolata, Maven_Pro } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
 const asap = Asap({
@@ -32,11 +31,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" style={{ scrollBehavior: 'smooth' }}>
-      <body className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`}>
-        {children}
-        <Analytics />
-      </body>
-    </html>
+  <html lang="pt-BR" style={{ scrollBehavior: 'smooth' }}>
+    <head>
+      <script defer src="https://cloud.umami.is/script.js" data-website-id="de4c9a96-d3ee-4692-812c-74c33570c28a"></script>
+    </head>
+    <body className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`}>
+      {children}
+    </body>
+  </html>
   )
 }
