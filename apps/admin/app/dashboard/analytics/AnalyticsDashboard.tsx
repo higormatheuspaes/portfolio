@@ -1,20 +1,15 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import {
-  AreaChart, Area, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer,
-} from 'recharts'
+import { useState } from 'react'
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts'
 import { format, parseISO } from 'date-fns'
-import { ptBR } from 'date-fns/locale'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Separator } from '@/components/ui/separator'
+import { ptBR } from 'date-fns/locale'
 import {
   Users, Eye, MousePointerClick, TrendingDown, Clock,
 } from 'lucide-react'
-import ptLocale from 'i18n-iso-countries/langs/pt.json'
-import isoCountries from 'i18n-iso-countries'
-isoCountries.registerLocale(ptLocale)
 
 type Metric = { x: string; y: number }
 
@@ -160,153 +155,32 @@ function MetricList({ data, total }: { data: Metric[] | null; total: number }) {
   )
 }
 
-function AreaChartSection({
-  data,
-}: {
+const chartConfig = {
+  Visitantes: { label: 'Visitantes', color: '#3b82f6' },
+  Visualizações: { label: 'Visualizações', color: '#93c5fd' },
+}
+
+function AreaChartSection({ data }: {
   data: { pageviews: { x: string; y: number }[]; sessions: { x: string; y: number }[] }
-}) {
+  }) {
   const merged = data.pageviews.map((pv) => {
     const sess = data.sessions.find((s) => s.x === pv.x)
-    return { date: pv.x, Visualizações: pv.y, Visitantes: sess?.y ?? 0 }
+    return { date: pv.x, Visitantes: sess?.y ?? 0, Visualizações: pv.y }
   })
 
   return (
     <div className="rounded-xl border bg-card p-5">
       <p className="text-xs text-muted-foreground mb-4">Visitantes e visualizações</p>
-      <ResponsiveContainer width="100%" height={200}>
-        <AreaChart data={merged} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
-          <defs>
-            <linearGradient id="gVisit" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-            </linearGradient>
-            <linearGradient id="gViews" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#93c5fd" stopOpacity={0.15} />
-              <stop offset="95%" stopColor="#93c5fd" stopOpacity={0} />
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-          <XAxis
-            dataKey="date"
-            tickFormatter={fmtDate}
-            tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
-            axisLine={false}
-            tickLine={false}
-            allowDecimals={false}
-          />
-          <Tooltip
-            contentStyle={{
-              background: 'hsl(var(--card))',
-              border: '1px solid hsl(var(--border))',
-              borderRadius: 10,
-              fontSize: 12,
-            }}
-            labelFormatter={fmtDate}
-            cursor={{ stroke: 'hsl(var(--border))', strokeWidth: 1 }}
-          />
-          <Area
-            type="monotone"
-            dataKey="Visitantes"
-            stroke="#3b82f6"
-            strokeWidth={2}
-            fill="url(#gVisit)"
-          />
-          <Area
-            type="monotone"
-            dataKey="Visualizações"
-            stroke="#93c5fd"
-            strokeWidth={1.5}
-            strokeDasharray="4 3"
-            fill="url(#gViews)"
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-      <div className="flex gap-4 mt-3">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="inline-block w-4 h-0.5 bg-blue-500 rounded" />
-          Visitantes
-        </div>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="inline-block w-4 h-0.5 bg-blue-300 rounded opacity-70" />
-          Visualizações
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function WorldMap({ countries: countriesProp }: { countries: Metric[] | null }) {
-  const ref = useRef<SVGSVGElement>(null)
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const countryVisitors: Record<string, number> = {}
-    countriesProp?.forEach((c) => {
-      const name = isoCountries.getName(c.x, 'en')
-      if (name) countryVisitors[name] = c.y
-    })
-    const max = Math.max(...Object.values(countryVisitors), 1)
-
-    Promise.all([
-      import('d3').then((m) => m),
-      import('topojson-client').then((m) => m),
-      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then((r) => r.json()),
-    ]).then(([d3, topojson, world]) => {
-      if (!ref.current) return
-      const svg = d3.select(ref.current)
-      svg.selectAll('*').remove()
-
-      const width = ref.current.clientWidth || 800
-      const height = 380
-
-      svg.attr('viewBox', `0 0 ${width} ${height}`)
-
-      const projection = d3.geoNaturalEarth1()
-        .scale(width / 6.5)
-        .translate([width / 2, height / 2])
-
-      const path = d3.geoPath(projection)
-      const features = (topojson.feature(world, world.objects.countries) as any).features
-      const colorScale = d3.scaleSequential(d3.interpolateBlues).domain([0, max])
-
-      svg.selectAll('path')
-        .data(features)
-        .join('path')
-        .attr('d', (d: any) => path(d) ?? '')
-        .attr('fill', (d: any) => {
-          const name = d.properties?.name ?? ''
-          const v = countryVisitors[name] ?? 0
-          return v > 0 ? colorScale(v) : 'hsl(var(--muted))'
-        })
-        .attr('stroke', 'hsl(var(--border))')
-        .attr('stroke-width', 0.4)
-        .append('title')
-        .text((d: any) => {
-          const name = d.properties?.name ?? ''
-          const v = countryVisitors[name] ?? 0
-          return v > 0 ? `${name}: ${v} visitante(s)` : name
-        })
-    }).catch(console.error)
-  }, [countriesProp])
-
-  return (
-    <div className="rounded-xl border bg-card p-5">
-      <p className="text-xs text-muted-foreground mb-4">Mapa de visitantes</p>
-      <svg ref={ref} style={{ width: '100%', display: 'block', minHeight: 300 }} />
-      <div className="flex items-center gap-3 mt-3">
-        <span className="text-xs text-muted-foreground">0</span>
-        <div
-          className="h-1.5 flex-1 rounded-full"
-          style={{ background: 'linear-gradient(to right, hsl(var(--muted)), #1d4ed8)' }}
-        />
-        <span className="text-xs text-muted-foreground">máx</span>
-      </div>
+      <ChartContainer config={chartConfig} className="h-[200px] w-full">
+        <BarChart data={merged} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+          <CartesianGrid strokeDasharray="3 3" vertical={false} />
+          <XAxis dataKey="date" tickFormatter={fmtDate} axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
+          <YAxis axisLine={false} tickLine={false} allowDecimals={false} tick={{ fontSize: 11 }} />
+          <ChartTooltip content={<ChartTooltipContent />} labelFormatter={fmtDate} />
+          <Bar dataKey="Visitantes" fill="var(--color-Visitantes)" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="Visualizações" fill="var(--color-Visualizações)" radius={[4, 4, 0, 0]} />
+        </BarChart>
+      </ChartContainer>
     </div>
   )
 }
@@ -375,9 +249,6 @@ export default function AnalyticsDashboard({
             </Tabs>
           </div>
         </div>
-
-        <WorldMap countries={countries} />
-
       </div>
     </div>
   )
