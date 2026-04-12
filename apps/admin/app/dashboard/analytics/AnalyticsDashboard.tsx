@@ -57,8 +57,15 @@ function bounceRate(bounces: number, visits: number) {
 }
 
 function fmtDate(d: unknown) {
-  try { return format(parseISO(String(d)), 'dd/MM', { locale: ptBR }) }
-  catch { return String(d ?? '') }
+  const str = String(d ?? '')
+  try {
+    const parsed = parseISO(str)
+    // Se tiver hora no dado, mostra hora
+    if (str.includes('T') || str.length > 10) {
+      return format(parsed, 'HH:mm', { locale: ptBR })
+    }
+    return format(parsed, 'dd/MM', { locale: ptBR })
+  } catch { return str }
 }
 
 function OnlineBadge({ count }: { count: number }) {
@@ -176,9 +183,9 @@ function AreaChartSection({ data }: {
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="date" tickFormatter={fmtDate} axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
           <YAxis axisLine={false} tickLine={false} allowDecimals={false} tick={{ fontSize: 11 }} />
-          <ChartTooltip content={<ChartTooltipContent />} labelFormatter={fmtDate} />
-          <Bar dataKey="Visitantes" fill="var(--color-Visitantes)" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="Visualizações" fill="var(--color-Visualizações)" radius={[4, 4, 0, 0]} />
+          <ChartTooltip content={<ChartTooltipContent />} labelFormatter={fmtDate} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}/>
+          <Bar dataKey="Visitantes" fill="var(--color-Visitantes)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+          <Bar dataKey="Visualizações" fill="var(--color-Visualizações)" radius={[4, 4, 0, 0]} maxBarSize={40} />
         </BarChart>
       </ChartContainer>
     </div>
