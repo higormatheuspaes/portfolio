@@ -29,6 +29,13 @@ export async function proxy(request: NextRequest) {
     }
   )
 
+  // Supabase cai na Site URL (com ?code) quando o redirectTo não está na allowlist
+  if (request.nextUrl.searchParams.has('code') && !request.nextUrl.pathname.startsWith('/auth')) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/auth/callback'
+    return NextResponse.redirect(url)
+  }
+
   const { data: { user } } = await supabase.auth.getUser()
   const ALLOWED_EMAIL = process.env.ADMIN_EMAIL
 

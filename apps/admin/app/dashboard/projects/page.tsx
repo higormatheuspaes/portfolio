@@ -29,7 +29,8 @@ export default async function ProjectsPage() {
           <TableHeader>
             <TableRow>
               <TableHead>Título</TableHead>
-              <TableHead className="hidden md:table-cell">Descrição</TableHead>
+              <TableHead className="hidden md:table-cell">O que é</TableHead>
+              <TableHead className="hidden lg:table-cell">Tecnologias</TableHead>
               <TableHead>Destaque</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
@@ -37,7 +38,7 @@ export default async function ProjectsPage() {
           <TableBody>
             {!projects?.length && (
               <TableRow>
-                <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
                   Nenhum projeto cadastrado ainda.
                 </TableCell>
               </TableRow>
@@ -47,6 +48,9 @@ export default async function ProjectsPage() {
                 <TableCell className="font-medium">{project.title}</TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground max-w-xs truncate">
                   {project.description}
+                </TableCell>
+                <TableCell className="hidden lg:table-cell text-muted-foreground max-w-xs truncate">
+                  {project.stack}
                 </TableCell>
                 <TableCell>
                   {project.featured ? (

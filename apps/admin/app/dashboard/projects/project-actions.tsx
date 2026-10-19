@@ -24,6 +24,8 @@ type Props = {
 const empty = {
   title: '',
   description: '',
+  features: '',
+  stack: '',
   image_url: '',
   url_github: '',
   url_live: '',
@@ -129,7 +131,7 @@ export default function ProjectsActions({ project }: Props) {
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{isEditing ? 'Editar projeto' : 'Novo projeto'}</DialogTitle>
           </DialogHeader>
@@ -139,8 +141,16 @@ export default function ProjectsActions({ project }: Props) {
               <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label>Descrição</Label>
+              <Label>O que é</Label>
               <Textarea value={form.description ?? ''} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label>O que foi feito</Label>
+              <Textarea rows={5} placeholder="Um item por linha" value={form.features ?? ''} onChange={(e) => setForm({ ...form, features: e.target.value })} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label>Tecnologias</Label>
+              <Input placeholder="Next.js, Supabase, TypeScript" value={form.stack ?? ''} onChange={(e) => setForm({ ...form, stack: e.target.value })} />
             </div>
             <div className="flex flex-col gap-1.5">
               <Label>Imagem do projeto</Label>
