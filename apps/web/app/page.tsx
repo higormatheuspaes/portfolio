@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Hero from '@/components/sections/hero'
 import Projects from '@/components/sections/projects'
+import GithubActivity from '@/components/sections/github-activity'
 import Formations from '@/components/sections/formations'
 import Experiences from '@/components/sections/experiences'
 import Services from '@/components/sections/services'
@@ -35,6 +36,7 @@ export default async function Home() {
       <Header />
       <Hero profile={profile} technologies={technologies ?? []} />
       <Reveal><Projects projects={projects ?? []} /></Reveal>
+      <Reveal delay={0.3}><GithubActivity githubUrl={contactLinks?.find((l) => l.url.includes('github.com'))?.url} /></Reveal>
       <Reveal delay={0.3}><Formations formations={formations ?? []} /></Reveal>
       <Reveal delay={0.3}><Experiences experiences={experiences ?? []} /></Reveal>
       <Reveal delay={0.3}><Services services={services ?? []} /></Reveal>
