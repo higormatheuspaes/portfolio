@@ -62,7 +62,7 @@ export default function Projects({ projects }: Props) {
               }}
             >
               {project.image_url && (
-                <img src={project.image_url} alt={project.title} style={{ width: '100%', height: '160px', objectFit: 'cover' }} />
+                <img src={project.image_url} alt={project.title} style={{ width: '100%', height: '160px', objectFit: 'contain', background: 'var(--bg)' }} />
               )}
               <div style={{ padding: '16px' }}>
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '16px', color: 'var(--text)', marginBottom: '6px' }}>{project.title}</h3>
@@ -92,7 +92,7 @@ export default function Projects({ projects }: Props) {
         <div onClick={() => setSelected(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', maxWidth: '500px', width: '100%', maxHeight: '90vh', overflowY: 'auto' }}>
             {selected.image_url && (
-              <img src={selected.image_url} alt={selected.title} style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
+              <img src={selected.image_url} alt={selected.title} style={{ width: '100%', height: '200px', objectFit: 'contain', background: 'var(--bg)' }} />
             )}
             <div style={{ padding: '24px' }}>
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '20px', color: 'var(--text)', marginBottom: '8px' }}>{selected.title}</h3>
