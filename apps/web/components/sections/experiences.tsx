@@ -1,7 +1,3 @@
-'use client'
-
-import { useState } from 'react'
-
 type Experience = {
   id: string
   role: string
@@ -15,8 +11,6 @@ type Props = {
 }
 
 export default function Experiences({ experiences }: Props) {
-  const [selected, setSelected] = useState<string | null>(null)
-
   if (experiences.length === 0) return null
 
   return (
@@ -34,8 +28,7 @@ export default function Experiences({ experiences }: Props) {
         {experiences.map((exp) => (
           <div
             key={exp.id}
-            style={{ paddingLeft: '32px', marginBottom: '32px', position: 'relative', cursor: 'pointer' }}
-            onClick={() => setSelected(selected === exp.id ? null : exp.id)}
+            style={{ paddingLeft: '32px', marginBottom: '32px', position: 'relative' }}
           >
             <div style={{
               position: 'absolute',
@@ -44,9 +37,8 @@ export default function Experiences({ experiences }: Props) {
               width: '15px',
               height: '15px',
               borderRadius: '50%',
-              background: selected === exp.id ? 'var(--purple)' : 'var(--surface)',
+              background: 'var(--purple)',
               border: '2px solid var(--purple)',
-              transition: 'background 0.2s',
             }} />
 
             <div style={{ marginBottom: '4px' }}>
@@ -57,7 +49,7 @@ export default function Experiences({ experiences }: Props) {
               <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}> · {exp.period}</span>
             </div>
 
-            {selected === exp.id && exp.description && (
+            {exp.description && (
               <div style={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border)',
@@ -68,6 +60,7 @@ export default function Experiences({ experiences }: Props) {
                 color: 'var(--text-muted)',
                 lineHeight: 1.7,
                 wordBreak: 'break-word',
+                whiteSpace: 'pre-line',
               }}>
                 {exp.description}
               </div>

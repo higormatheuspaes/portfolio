@@ -70,7 +70,7 @@ export default function Hero({ profile, technologies }: Props) {
 
         <h1 style={{
           fontFamily: 'var(--font-title)',
-          fontSize: '48px',
+          fontSize: 'clamp(34px, 9vw, 48px)',
           fontWeight: 700,
           color: 'var(--text)',
           marginBottom: '16px',
@@ -116,7 +116,6 @@ export default function Hero({ profile, technologies }: Props) {
           ))}
         </div>
 
-        {/* CORREÇÃO AQUI: Adicionada a tag <a> que estava faltando */}
         <a 
           href="https://ttlvbgujojtbukvrkeeg.supabase.co/storage/v1/object/public/resume/Higor_Matheus_Paes_CV.docx.pdf"
           download

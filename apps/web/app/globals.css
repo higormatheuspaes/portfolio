@@ -59,3 +59,6 @@ a {
   background: var(--border);
   border-radius: 3px;
 }
+section[id] {
+  scroll-margin-top: 48px;
+}
