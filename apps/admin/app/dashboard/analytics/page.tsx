@@ -59,6 +59,27 @@ export default async function AnalyticsPage({
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
+  // Página de compartilhamento do Umami: funciona no plano grátis, que não tem acesso à API.
+  // Fica em variável de ambiente porque quem tem o link consegue ver os dados.
+  const shareUrl = process.env.UMAMI_SHARE_URL
+  if (shareUrl) {
+    return (
+      <div>
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-2xl font-medium">Analytics</h1>
+          <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground">
+            Abrir em nova aba ↗
+          </a>
+        </div>
+        <iframe
+          src={shareUrl}
+          title="Analytics do portfólio no Umami"
+          className="w-full h-[calc(100vh-9rem)] min-h-[600px] rounded-lg border bg-card"
+        />
+      </div>
+    )
+  }
+
   const { range: rangeParam } = await searchParams
   const days = Number(rangeParam ?? 1)
 
