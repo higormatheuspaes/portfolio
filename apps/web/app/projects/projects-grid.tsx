@@ -15,8 +15,8 @@ export type Project = {
   featured: boolean
 }
 
-const primaryLink = { background: 'var(--purple)', color: 'white', border: '1px solid var(--purple)', padding: '8px 20px', borderRadius: '8px', fontSize: '13px' }
-const secondaryLink = { ...primaryLink, background: 'transparent', color: 'var(--purple)' }
+const primaryLink = { background: 'var(--primary)', color: 'var(--on-primary)', border: '1px solid var(--primary)', padding: '8px 20px', borderRadius: '8px', fontSize: '13px' }
+const secondaryLink = { ...primaryLink, background: 'transparent', color: 'var(--text)', border: '1px solid var(--border)' }
 
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.url_live && !project.url_github) return null
@@ -64,7 +64,7 @@ export default function ProjectsGrid({ projects, showFeatured = true }: { projec
               cursor: 'pointer',
               transition: 'border-color 0.2s',
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--purple)' }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--primary)' }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)' }}
           >
             {project.image_url && (
@@ -78,7 +78,7 @@ export default function ProjectsGrid({ projects, showFeatured = true }: { projec
                   </button>
                 </h3>
                 {showFeatured && project.featured && (
-                  <span style={{ fontSize: '10px', background: 'rgba(187,114,233,0.15)', color: 'var(--purple)', borderRadius: '4px', padding: '2px 6px', fontFamily: 'var(--font-mono)' }}>destaque</span>
+                  <span style={{ fontSize: '10px', border: '1px solid var(--support)', color: 'var(--support)', borderRadius: '4px', padding: '2px 6px', fontFamily: 'var(--font-mono)' }}>destaque</span>
                 )}
               </div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'break-word' }}>

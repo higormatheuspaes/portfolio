@@ -28,13 +28,13 @@ export default function FormationsGrid({ formations }: { formations: Formation[]
               cursor: formation.certificate_url ? 'pointer' : 'default',
               transition: 'border-color 0.2s',
             }}
-            onMouseEnter={(e) => { if (formation.certificate_url) (e.currentTarget as HTMLElement).style.borderColor = 'var(--purple)' }}
+            onMouseEnter={(e) => { if (formation.certificate_url) (e.currentTarget as HTMLElement).style.borderColor = 'var(--primary)' }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)' }}
           >
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '15px', color: 'var(--text)', marginBottom: '6px' }}>{formation.title}</h3>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{formation.institution} · {formation.year}</p>
             {formation.certificate_url && (
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--purple)', background: 'rgba(187,114,233,0.1)', borderRadius: '4px', padding: '2px 8px', display: 'inline-block', marginTop: '10px' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--primary)', background: 'rgba(232,147,90,0.1)', borderRadius: '4px', padding: '2px 8px', display: 'inline-block', marginTop: '10px' }}>
                 ver certificado
               </span>
             )}

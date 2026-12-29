@@ -6,7 +6,7 @@ type Props = {
   stack: string | null
 }
 
-const label = { fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--purple)', letterSpacing: '1.5px', marginBottom: '6px' }
+const label = { fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--secondary)', letterSpacing: '1.5px', marginBottom: '6px' }
 const text = { fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.7, wordBreak: 'break-word' as const }
 
 const lines = (s: string | null, sep: string | RegExp) => (s ?? '').split(sep).map((l) => l.trim()).filter(Boolean)
@@ -18,7 +18,7 @@ export function StackBadges({ stack }: { stack: string | null }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
       {techs.map((t) => (
-        <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text)', background: 'rgba(187,114,233,0.12)', border: '1px solid var(--border)', borderRadius: '4px', padding: '2px 8px' }}>
+        <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text)', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '4px', padding: '2px 8px' }}>
           <TechIcon name={t} size={12} />
           {t}
         </span>

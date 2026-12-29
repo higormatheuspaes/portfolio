@@ -15,7 +15,7 @@ export default function Services({ services }: Props) {
   return (
     <section id="services" style={{ padding: '80px 32px', background: 'var(--surface)' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--purple)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
           MEUS SERVIÇOS
         </p>
         <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '48px' }}>

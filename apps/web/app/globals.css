@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0D0E11;
-  --surface: #16181D;
-  --surface-2: #1E2028;
-  --border: #292C34;
-  --text: #E2E4E9;
-  --text-muted: #878EA1;
-  --purple: #BB72E9;
-  --red: #E3646E;
-  --blue: #3996DB;
-  --green: #82BC4F;
-  --yellow: #EABD5F;
+  /* Paleta Cobre */
+  --bg: #111113;
+  --surface: #1A1A1D;
+  --surface-2: #26262A;
+  --border: #3A3A40;
+  --text: #F0EEEB;
+  --text-muted: #A6A29C;
+  --primary: #E8935A;    /* ações: botões e links */
+  --on-primary: #111113; /* texto sobre a cor principal */
+  --secondary: #7FB9B6;  /* organização: rótulos de seção e empresas */
+  --support: #E9CF9C;    /* pequenos destaques: "destaque", cargo atual */
   --font-title: var(--font-asap);
   --font-mono: var(--font-inconsolata);
   --font-body: var(--font-maven);
@@ -43,8 +43,8 @@ a {
 }
 
 ::selection {
-  background: var(--purple);
-  color: white;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 ::-webkit-scrollbar {
@@ -61,4 +61,12 @@ a {
 }
 section[id] {
   scroll-margin-top: 48px;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 35%, rgba(232, 147, 90, 0.1), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(240, 238, 235, 0.07) 1px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(to bottom, transparent 70%, var(--bg)),
+    var(--bg);
 }

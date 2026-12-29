@@ -14,7 +14,7 @@ export default async function ProjectsPage() {
     <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />
       <div style={{ flex: 1, padding: '120px 32px 80px', maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--purple)', marginBottom: '8px', letterSpacing: '2px' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', marginBottom: '8px', letterSpacing: '2px' }}>
           TODOS OS PROJETOS
         </p>
         <h1 style={{ fontFamily: 'var(--font-title)', fontSize: '40px', fontWeight: 700, color: 'var(--text)', marginBottom: '48px' }}>

@@ -15,7 +15,7 @@ export default function Contact({ links }: Props) {
   return (
     <section id="contact" style={{ padding: '80px 32px' }}>
       <div style={{ maxWidth: '500px', margin: '0 auto' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--purple)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
           CONTATO
         </p>
         <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '8px' }}>

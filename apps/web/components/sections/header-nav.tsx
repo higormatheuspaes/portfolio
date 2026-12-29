@@ -29,7 +29,7 @@ export default function HeaderNav({ links }: { links: NavLink[] }) {
       left: 0,
       right: 0,
       zIndex: 100,
-      background: 'rgba(13,14,17,0.95)',
+      background: 'rgba(17,17,19,0.95)',
       backdropFilter: scrolled ? 'blur(10px)' : 'none',
       borderBottom: scrolled ? '1px solid var(--border)' : 'none',
       padding: '16px 24px',
@@ -38,7 +38,7 @@ export default function HeaderNav({ links }: { links: NavLink[] }) {
       justifyContent: 'space-between',
     }}>
       <Link href="/" style={{ fontFamily: 'var(--font-title)', fontSize: '20px', fontWeight: 700, color: 'var(--text)', textDecoration: 'none' }}>
-        Higor<span style={{ color: 'var(--purple)' }}>.</span>
+        Higor<span style={{ color: 'var(--primary)' }}>.</span>
       </Link>
 
       {!isMobile && (

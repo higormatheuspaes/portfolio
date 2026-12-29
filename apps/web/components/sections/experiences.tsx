@@ -39,7 +39,7 @@ export default function Experiences({ experiences }: Props) {
 
   return (
     <section id="experiences" style={{ padding: '80px 32px', maxWidth: '1100px', margin: '0 auto' }}>
-      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--purple)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
+      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
         EXPERIÊNCIAS
       </p>
       <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '48px' }}>
@@ -48,7 +48,7 @@ export default function Experiences({ experiences }: Props) {
 
       <div ref={listRef} style={{ maxWidth: '520px', margin: '0 auto', position: 'relative' }}>
         <div style={{ position: 'absolute', left: '6px', top: '10px', bottom: '16px', width: '2px', background: 'var(--border)' }} />
-        <motion.div style={{ position: 'absolute', left: '6px', top: '10px', bottom: '16px', width: '2px', background: 'var(--purple)', transformOrigin: 'top', scaleY: reduceMotion ? 1 : scrollYProgress }} />
+        <motion.div style={{ position: 'absolute', left: '6px', top: '10px', bottom: '16px', width: '2px', background: 'var(--primary)', transformOrigin: 'top', scaleY: reduceMotion ? 1 : scrollYProgress }} />
 
         {groupByCompany(experiences).map(([key, roles], i, all) => {
           const current = roles.some((r) => isCurrent(r.period))
@@ -62,11 +62,11 @@ export default function Experiences({ experiences }: Props) {
                 width: '14px',
                 height: '14px',
                 borderRadius: '50%',
-                background: current ? 'var(--purple)' : 'var(--bg)',
-                border: '2px solid var(--purple)',
-                boxShadow: current ? '0 0 0 4px rgba(187,114,233,0.25)' : 'none',
+                background: current ? 'var(--primary)' : 'var(--bg)',
+                border: '2px solid var(--primary)',
+                boxShadow: current ? '0 0 0 4px rgba(232,147,90,0.25)' : 'none',
               }} />
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: '24px', color: 'var(--purple)' }}>{roles[0].company}</p>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: '24px', color: 'var(--secondary)' }}>{roles[0].company}</p>
 
               {roles.map((exp) => {
                 const expanded = open === exp.id
@@ -74,10 +74,11 @@ export default function Experiences({ experiences }: Props) {
                   <>
                     <span style={{ fontFamily: 'var(--font-title)', fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
                       {exp.role}
-                      {exp.description && <span aria-hidden="true" style={{ color: 'var(--purple)', marginLeft: '8px', fontWeight: 400 }}>{expanded ? '−' : '+'}</span>}
+                      {exp.description && <span aria-hidden="true" style={{ color: 'var(--primary)', marginLeft: '8px', fontWeight: 400 }}>{expanded ? '−' : '+'}</span>}
                     </span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                       {exp.period.toLowerCase().replace(/\s+-\s+/g, ' – ')}
+                      {isCurrent(exp.period) && <span aria-hidden="true" style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: 'var(--support)', marginLeft: '8px', verticalAlign: '1px' }} />}
                     </span>
                   </>
                 )

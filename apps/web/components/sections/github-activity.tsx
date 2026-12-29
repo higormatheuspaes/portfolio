@@ -4,7 +4,7 @@ type Props = {
   githubUrl: string | undefined
 }
 
-const LEVELS = ['var(--border)', 'rgba(187,114,233,0.3)', 'rgba(187,114,233,0.5)', 'rgba(187,114,233,0.75)', 'var(--purple)']
+const LEVELS = ['var(--border)', 'rgba(232,147,90,0.3)', 'rgba(232,147,90,0.5)', 'rgba(232,147,90,0.75)', 'var(--primary)']
 
 export default async function GithubActivity({ githubUrl }: Props) {
   const user = githubUrl?.match(/github\.com\/([^/?#]+)/i)?.[1]
@@ -20,14 +20,14 @@ export default async function GithubActivity({ githubUrl }: Props) {
 
   return (
     <section id="github" style={{ padding: '80px 32px', maxWidth: '1100px', margin: '0 auto' }}>
-      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--purple)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
+      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
         ATIVIDADE NO GITHUB
       </p>
       <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '8px' }}>
         {total.lastYear} contribuições no último ano
       </h2>
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-        <a href={githubUrl} target="_blank" style={{ fontSize: '13px', color: 'var(--purple)', border: '1px solid var(--purple)', borderRadius: '999px', padding: '4px 16px' }}>
+        <a href={githubUrl} target="_blank" style={{ fontSize: '13px', color: 'var(--primary)', border: '1px solid var(--border)', borderRadius: '999px', padding: '4px 16px' }}>
           ver perfil no GitHub →
         </a>
       </div>

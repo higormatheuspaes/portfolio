@@ -21,7 +21,7 @@ type Props = {
 
 export default function Hero({ profile, technologies }: Props) {
   return (
-    <section id="hero" style={{
+    <section id="hero" className="hero-bg" style={{
       minHeight: '100vh',
       display: 'flex',
       alignItems: 'center',
@@ -29,10 +29,6 @@ export default function Hero({ profile, technologies }: Props) {
       padding: '120px 32px 80px',
       textAlign: 'center',
       position: 'relative',
-      backgroundImage: 'url(/bg-hero.jpg)',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundRepeat: 'no-repeat',
     }}>
       <div style={{
         maxWidth: '600px',
@@ -61,7 +57,7 @@ export default function Hero({ profile, technologies }: Props) {
         <p style={{
           fontFamily: 'var(--font-mono)',
           fontSize: '13px',
-          color: 'var(--purple)',
+          color: 'var(--secondary)',
           marginBottom: '8px',
           letterSpacing: '1px',
         }}>
@@ -116,26 +112,31 @@ export default function Hero({ profile, technologies }: Props) {
           ))}
         </div>
 
-        <a 
-          href="https://ttlvbgujojtbukvrkeeg.supabase.co/storage/v1/object/public/resume/Higor_Matheus_Paes_CV.docx.pdf"
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'var(--purple)',
-            color: 'white',
-            padding: '10px 24px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontFamily: 'var(--font-body)',
-            textDecoration: 'none',
-          }}
-        >
-          Baixar currículo
-        </a>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+          <a 
+            href="https://ttlvbgujojtbukvrkeeg.supabase.co/storage/v1/object/public/resume/Higor_Matheus_Paes_CV.docx.pdf"
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              background: 'var(--primary)',
+              color: 'var(--on-primary)',
+              padding: '10px 24px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              fontFamily: 'var(--font-body)',
+              textDecoration: 'none',
+            }}
+          >
+            Baixar currículo
+          </a>
+          <a href="#projects" style={{ color: 'var(--text)', border: '1px solid var(--border)', background: 'var(--surface)', padding: '10px 24px', borderRadius: '8px', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
+            Ver projetos
+          </a>
+        </div>
 
       </div>
     </section>
