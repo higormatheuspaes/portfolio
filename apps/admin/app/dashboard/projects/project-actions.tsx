@@ -30,6 +30,7 @@ const empty = {
   url_github: '',
   url_live: '',
   featured: false,
+  order_index: 0,
 }
 
 export default function ProjectsActions({ project }: Props) {
@@ -168,6 +169,11 @@ export default function ProjectsActions({ project }: Props) {
             <div className="flex flex-col gap-1.5">
               <Label>Link do projeto</Label>
               <Input value={form.url_live ?? ''} onChange={(e) => setForm({ ...form, url_live: e.target.value })} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label>Ordem</Label>
+              <Input type="number" value={form.order_index ?? 0} onChange={(e) => setForm({ ...form, order_index: Number(e.target.value) })} />
+              <p className="text-xs text-muted-foreground">O menor número aparece primeiro no site.</p>
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={form.featured} onCheckedChange={(v) => setForm({ ...form, featured: v })} />

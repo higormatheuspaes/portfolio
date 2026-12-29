@@ -8,6 +8,7 @@ export type Project = {
   url_github: string
   url_live: string
   featured: boolean
+  order_index: number
 }
 
 export type Formation = {
@@ -24,4 +25,5 @@ export type Experience = {
   company: string
   period: string
   description: string
+  order_index: number
 }

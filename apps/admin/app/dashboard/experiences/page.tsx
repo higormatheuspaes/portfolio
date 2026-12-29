@@ -19,6 +19,7 @@ export default async function ExperiencesPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-16">Ordem</TableHead>
               <TableHead>Cargo</TableHead>
               <TableHead className="hidden md:table-cell">Empresa</TableHead>
               <TableHead className="hidden md:table-cell">Período</TableHead>
@@ -28,13 +29,14 @@ export default async function ExperiencesPage() {
           <TableBody>
             {!experiences?.length && (
               <TableRow>
-                <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
                   Nenhuma experiência cadastrada ainda.
                 </TableCell>
               </TableRow>
             )}
             {experiences?.map((experience) => (
               <TableRow key={experience.id}>
+                <TableCell className="text-muted-foreground">{experience.order_index}</TableCell>
                 <TableCell className="font-medium">{experience.role}</TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground">{experience.company}</TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground">{experience.period}</TableCell>

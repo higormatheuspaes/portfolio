@@ -1,16 +1,40 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { motion, useReducedMotion, useScroll } from 'framer-motion'
+
 type Experience = {
   id: string
   role: string
   company: string
   period: string
-  description: string
+  description: string | null
 }
 
 type Props = {
   experiences: Experience[]
 }
 
+// Ignora acento, maiúsculas e espaços, para cargos da mesma empresa caírem no mesmo grupo
+const companyKey = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase()
+
+const isCurrent = (period: string) => /atual|presente|hoje/i.test(period)
+
+function groupByCompany(experiences: Experience[]) {
+  const groups = new Map<string, Experience[]>()
+  for (const exp of experiences) {
+    const key = companyKey(exp.company)
+    groups.set(key, [...(groups.get(key) ?? []), exp])
+  }
+  return [...groups.entries()]
+}
+
 export default function Experiences({ experiences }: Props) {
+  const [open, setOpen] = useState<string | null>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 80%', 'end 60%'] })
+
   if (experiences.length === 0) return null
 
   return (
@@ -22,51 +46,59 @@ export default function Experiences({ experiences }: Props) {
         Onde já trabalhei
       </h2>
 
-      <div style={{ maxWidth: '680px', margin: '0 auto', position: 'relative' }}>
-        <div style={{ position: 'absolute', left: '7px', top: 0, bottom: 0, width: '1px', background: 'var(--border)' }} />
+      <div ref={listRef} style={{ maxWidth: '520px', margin: '0 auto', position: 'relative' }}>
+        <div style={{ position: 'absolute', left: '6px', top: '10px', bottom: '16px', width: '2px', background: 'var(--border)' }} />
+        <motion.div style={{ position: 'absolute', left: '6px', top: '10px', bottom: '16px', width: '2px', background: 'var(--purple)', transformOrigin: 'top', scaleY: reduceMotion ? 1 : scrollYProgress }} />
 
-        {experiences.map((exp) => (
-          <div
-            key={exp.id}
-            style={{ paddingLeft: '32px', marginBottom: '32px', position: 'relative' }}
-          >
-            <div style={{
-              position: 'absolute',
-              left: 0,
-              top: '4px',
-              width: '15px',
-              height: '15px',
-              borderRadius: '50%',
-              background: 'var(--purple)',
-              border: '2px solid var(--purple)',
-            }} />
+        {groupByCompany(experiences).map(([key, roles], i, all) => {
+          const current = roles.some((r) => isCurrent(r.period))
 
-            <div style={{ marginBottom: '4px' }}>
-              <span style={{ fontFamily: 'var(--font-title)', fontSize: '16px', color: 'var(--text)', fontWeight: 600 }}>{exp.role}</span>
+          return (
+            <div key={key} style={{ position: 'relative', paddingLeft: '36px', marginBottom: i === all.length - 1 ? 0 : '36px' }}>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: '5px',
+                width: '14px',
+                height: '14px',
+                borderRadius: '50%',
+                background: current ? 'var(--purple)' : 'var(--bg)',
+                border: '2px solid var(--purple)',
+                boxShadow: current ? '0 0 0 4px rgba(187,114,233,0.25)' : 'none',
+              }} />
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: '24px', color: 'var(--purple)' }}>{roles[0].company}</p>
+
+              {roles.map((exp) => {
+                const expanded = open === exp.id
+                const heading = (
+                  <>
+                    <span style={{ fontFamily: 'var(--font-title)', fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
+                      {exp.role}
+                      {exp.description && <span aria-hidden="true" style={{ color: 'var(--purple)', marginLeft: '8px', fontWeight: 400 }}>{expanded ? '−' : '+'}</span>}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                      {exp.period.toLowerCase().replace(/\s+-\s+/g, ' – ')}
+                    </span>
+                  </>
+                )
+                const row = { display: 'flex', flexWrap: 'wrap' as const, justifyContent: 'space-between', alignItems: 'baseline', gap: '0 12px', width: '100%', padding: '6px 0', textAlign: 'left' as const }
+
+                if (!exp.description) return <div key={exp.id} style={row}>{heading}</div>
+
+                return (
+                  <div key={exp.id}>
+                    <button type="button" aria-expanded={expanded} aria-controls={`exp-${exp.id}`} onClick={() => setOpen(expanded ? null : exp.id)} style={{ ...row, background: 'none', border: 'none', cursor: 'pointer' }}>
+                      {heading}
+                    </button>
+                    <p id={`exp-${exp.id}`} hidden={!expanded} style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.7, wordBreak: 'break-word', whiteSpace: 'pre-line', paddingBottom: '10px' }}>
+                      {exp.description}
+                    </p>
+                  </div>
+                )
+              })}
             </div>
-            <div style={{ marginBottom: '8px' }}>
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--purple)' }}>{exp.company}</span>
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}> · {exp.period}</span>
-            </div>
-
-            {exp.description && (
-              <div style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                borderRadius: '8px',
-                padding: '14px',
-                fontFamily: 'var(--font-body)',
-                fontSize: '14px',
-                color: 'var(--text-muted)',
-                lineHeight: 1.7,
-                wordBreak: 'break-word',
-                whiteSpace: 'pre-line',
-              }}>
-                {exp.description}
-              </div>
-            )}
-          </div>
-        ))}
+          )
+        })}
       </div>
     </section>
   )

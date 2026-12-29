@@ -19,6 +19,7 @@ const empty = {
   company: '',
   period: '',
   description: '',
+  order_index: 0,
 }
 
 export default function ExperiencesActions({ experience }: Props) {
@@ -80,6 +81,7 @@ export default function ExperiencesActions({ experience }: Props) {
             <div className="flex flex-col gap-1.5">
               <Label>Empresa</Label>
               <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+              <p className="text-xs text-muted-foreground">Itens com a mesma empresa ficam agrupados no site. Ex: Freelance.</p>
             </div>
             <div className="flex flex-col gap-1.5">
               <Label>Período</Label>
@@ -88,6 +90,11 @@ export default function ExperiencesActions({ experience }: Props) {
             <div className="flex flex-col gap-1.5">
               <Label>Descrição</Label>
               <Textarea value={form.description ?? ''} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label>Ordem</Label>
+              <Input type="number" value={form.order_index ?? 0} onChange={(e) => setForm({ ...form, order_index: Number(e.target.value) })} />
+              <p className="text-xs text-muted-foreground">O menor número aparece primeiro no site.</p>
             </div>
           </div>
           <DialogFooter>

@@ -28,6 +28,7 @@ export default async function ProjectsPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-16">Ordem</TableHead>
               <TableHead>Título</TableHead>
               <TableHead className="hidden md:table-cell">O que é</TableHead>
               <TableHead className="hidden lg:table-cell">Tecnologias</TableHead>
@@ -38,13 +39,14 @@ export default async function ProjectsPage() {
           <TableBody>
             {!projects?.length && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
                   Nenhum projeto cadastrado ainda.
                 </TableCell>
               </TableRow>
             )}
             {projects?.map((project) => (
               <TableRow key={project.id}>
+                <TableCell className="text-muted-foreground">{project.order_index}</TableCell>
                 <TableCell className="font-medium">{project.title}</TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground max-w-xs truncate">
                   {project.description}
