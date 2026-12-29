@@ -8,8 +8,9 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Separator } from '@/components/ui/separator'
 import { ptBR } from 'date-fns/locale'
 import { useRouter } from 'next/navigation'
+import { Button } from '@/components/ui/button'
 import {
-  Users, Eye, MousePointerClick, TrendingDown, Clock,
+  Users, Eye, MousePointerClick, TrendingDown, Clock, ExternalLink,
 } from 'lucide-react'
 
 type Metric = { x: string; y: number }
@@ -33,6 +34,7 @@ interface Props {
   countries: Metric[] | null
   regions: Metric[] | null
   cities: Metric[] | null
+  umamiUrl: string
 }
 
 const DATE_OPTIONS = [
@@ -165,13 +167,11 @@ function DateFilter({ selected, onChange }: { selected: number; onChange: (d: nu
 }
 
 function StatCard({
-  icon: Icon, label, value, delta, deltaUp,
+  icon: Icon, label, value,
 }: {
   icon: React.ElementType
   label: string
   value: string | number
-  delta?: string
-  deltaUp?: boolean
 }) {
   return (
     <div className="rounded-xl border bg-card p-5 flex flex-col gap-2">
@@ -180,11 +180,6 @@ function StatCard({
         {label}
       </div>
       <p className="text-3xl font-semibold tracking-tight">{value}</p>
-      {delta && (
-        <p className={`text-xs font-medium ${deltaUp ? 'text-green-500' : 'text-red-500'}`}>
-          {deltaUp ? '↑' : '↓'} {delta}
-        </p>
-      )}
     </div>
   )
 }
@@ -265,7 +260,7 @@ function AreaChartSection({ data, rangeDays }: {
   )
 }
 
-export default function AnalyticsDashboard({ stats, pageviews, active, browsers, os, devices, countries, regions, cities }: Props) {
+export default function AnalyticsDashboard({ stats, pageviews, active, browsers, os, devices, countries, regions, cities, umamiUrl }: Props) {
   const router = useRouter()
   const [rangeDays, setRangeDays] = useState(1)
   const [isPending, startTransition] = useTransition()
@@ -277,7 +272,26 @@ export default function AnalyticsDashboard({ stats, pageviews, active, browsers,
     })
   }
 
-  const totalVisitors = stats?.visitors ?? 0
+  // A API do Umami Cloud só existe nos planos pagos: sem dados, leva direto ao painel deles
+  if (!stats) {
+    return (
+      <div>
+        <h1 className="text-2xl font-medium mb-6">Analytics</h1>
+        <div className="rounded-lg border bg-card p-8 max-w-lg flex flex-col items-start gap-4">
+          <p className="text-sm text-muted-foreground">
+            As visitas do portfólio são registradas no Umami. Abra o painel deles para ver visitantes, páginas e origens.
+          </p>
+          <Button asChild>
+            <a href={umamiUrl} target="_blank" rel="noopener noreferrer">
+              Abrir no Umami <ExternalLink size={14} />
+            </a>
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  const totalVisitors = stats.visitors
 
   return (
     <div className="analytics-theme">
@@ -293,17 +307,13 @@ export default function AnalyticsDashboard({ stats, pageviews, active, browsers,
         <Separator />
 
         <div className={`space-y-4 ${isPending ? 'opacity-50 pointer-events-none transition-opacity' : 'transition-opacity'}`}>
-          {stats ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-              <StatCard icon={Users} label="Visitantes" value={stats.visitors.toLocaleString()} delta="100%" deltaUp />
-              <StatCard icon={MousePointerClick} label="Visitas" value={stats.visits.toLocaleString()} delta="100%" deltaUp />
-              <StatCard icon={Eye} label="Visualizações" value={stats.pageviews.toLocaleString()} delta="100%" deltaUp />
-              <StatCard icon={TrendingDown} label="Taxa de rejeição" value={bounceRate(stats.bounces, stats.visits)} />
-              <StatCard icon={Clock} label="Duração média" value={fmtDuration(stats.totaltime / (stats.visits || 1))} />
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">Não foi possível carregar os dados.</p>
-          )}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            <StatCard icon={Users} label="Visitantes" value={stats.visitors.toLocaleString()} />
+            <StatCard icon={MousePointerClick} label="Visitas" value={stats.visits.toLocaleString()} />
+            <StatCard icon={Eye} label="Visualizações" value={stats.pageviews.toLocaleString()} />
+            <StatCard icon={TrendingDown} label="Taxa de rejeição" value={bounceRate(stats.bounces, stats.visits)} />
+            <StatCard icon={Clock} label="Duração média" value={fmtDuration(stats.totaltime / (stats.visits || 1))} />
+          </div>
 
           {pageviews && <AreaChartSection data={pageviews} rangeDays={rangeDays} />}
 

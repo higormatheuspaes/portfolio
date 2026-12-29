@@ -37,11 +37,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-  <html lang="pt-BR" style={{ scrollBehavior: 'smooth' }}>
+  <html lang="pt-BR" className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`} style={{ scrollBehavior: 'smooth' }}>
     <head>
       <script defer src="https://cloud.umami.is/script.js" data-website-id="de4c9a96-d3ee-4692-812c-74c33570c28a"></script>
     </head>
-    <body className={`${asap.variable} ${inconsolata.variable} ${mavenPro.variable}`}>
+    <body>
       {children}
     </body>
   </html>

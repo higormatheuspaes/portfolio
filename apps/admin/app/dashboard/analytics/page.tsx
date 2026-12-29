@@ -6,8 +6,9 @@ const UMAMI_API = 'https://api.umami.is/v1'
 
 async function fetchUmami(path: string) {
   const apiKey = process.env.UMAMI_API_KEY
+  if (!apiKey) return null
   const res = await fetch(`${UMAMI_API}${path}`, {
-    headers: { 'x-umami-api-key': apiKey! },
+    headers: { 'x-umami-api-key': apiKey },
     cache: 'no-store',
   })
   if (!res.ok) {
@@ -92,6 +93,7 @@ export default async function AnalyticsPage({
       countries={countries}
       regions={regions}
       cities={cities}
+      umamiUrl={websiteId ? `https://cloud.umami.is/analytics/us/websites/${websiteId}` : 'https://cloud.umami.is'}
     />
   )
 }
