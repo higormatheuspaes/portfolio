@@ -68,7 +68,7 @@ export default function ProjectsGrid({ projects, showFeatured = true }: { projec
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)' }}
           >
             {project.image_url && (
-              <img src={project.image_url} alt={project.title} style={{ width: '100%', height: '180px', objectFit: 'contain', background: 'var(--bg)' }} />
+              <img src={project.image_url} alt={project.title} style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top', background: 'var(--bg)' }} />
             )}
             <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
@@ -98,7 +98,7 @@ export default function ProjectsGrid({ projects, showFeatured = true }: { projec
               ✕
             </button>
             {selected.image_url && (
-              <img src={selected.image_url} alt={selected.title} style={{ width: '100%', height: '200px', objectFit: 'contain', background: 'var(--bg)' }} />
+              <img src={selected.image_url} alt={selected.title} style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top', background: 'var(--bg)' }} />
             )}
             <div style={{ padding: '24px' }}>
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '20px', color: 'var(--text)', marginBottom: '8px', paddingRight: '36px' }}>{selected.title}</h3>
