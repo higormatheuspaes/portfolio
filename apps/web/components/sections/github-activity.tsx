@@ -49,6 +49,9 @@ export default async function GithubActivity({ githubUrl }: Props) {
           mais
         </div>
       </div>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
+        Projetos pessoais. O trabalho na SCI fica em outra conta.
+      </p>
     </section>
   )
 }

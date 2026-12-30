@@ -1,7 +1,10 @@
+import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Footer from '@/components/sections/footer'
 import FormationsGrid from './formations-grid'
+
+export const metadata: Metadata = { title: 'Formações | Higor Matheus' }
 
 export default async function FormationsPage() {
   const supabase = await createClient()

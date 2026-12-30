@@ -9,6 +9,9 @@ type Props = {
   links: ContactLink[]
 }
 
+// mailto:nome@site.com vira nome@site.com, e links perdem o https://www. e a barra do final
+const readable = (url: string) => url.replace(/^(mailto:|https?:\/\/(www\.)?)/, '').replace(/\/$/, '')
+
 export default function Contact({ links }: Props) {
   if (links.length === 0) return null
 
@@ -27,8 +30,11 @@ export default function Contact({ links }: Props) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {links.map((link) => (
             <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '10px', padding: '16px 20px', textDecoration: 'none' }}>
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--text)' }}>{link.platform}</span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '18px' }}>→</span>
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--text)' }}>{link.platform}</span>
+                <span style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', overflowWrap: 'anywhere' }}>{readable(link.url)}</span>
+              </span>
+              <span aria-hidden="true" style={{ color: 'var(--text-muted)', fontSize: '18px', marginLeft: '12px' }}>→</span>
             </a>
           ))}
         </div>

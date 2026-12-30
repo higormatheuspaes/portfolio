@@ -1,7 +1,10 @@
+import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Footer from '@/components/sections/footer'
 import ProjectsGrid from './projects-grid'
+
+export const metadata: Metadata = { title: 'Projetos | Higor Matheus' }
 
 export default async function ProjectsPage() {
   const supabase = await createClient()
