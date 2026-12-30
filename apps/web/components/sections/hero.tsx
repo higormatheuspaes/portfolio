@@ -17,9 +17,10 @@ type Profile = {
 type Props = {
   profile: Profile | null
   technologies: Technology[]
+  resumeUrl: string
 }
 
-export default function Hero({ profile, technologies }: Props) {
+export default function Hero({ profile, technologies, resumeUrl }: Props) {
   return (
     <section id="hero" className="hero-bg" style={{
       minHeight: '100vh',
@@ -114,7 +115,7 @@ export default function Hero({ profile, technologies }: Props) {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
           <a 
-            href="https://ttlvbgujojtbukvrkeeg.supabase.co/storage/v1/object/public/resume/Higor_Matheus_Paes_CV.docx.pdf"
+            href={resumeUrl}
             download
             target="_blank"
             rel="noopener noreferrer"

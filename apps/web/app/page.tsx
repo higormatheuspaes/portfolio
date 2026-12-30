@@ -1,3 +1,4 @@
+import { getResumeUrl } from '@/lib/resume'
 import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Hero from '@/components/sections/hero'
@@ -21,6 +22,7 @@ export default async function Home() {
     { data: experiences },
     { data: services },
     { data: contactLinks },
+    resumeUrl,
   ] = await Promise.all([
     supabase.from('profile').select('*').single(),
     supabase.from('technologies').select('*').order('order_index'),
@@ -29,12 +31,13 @@ export default async function Home() {
     supabase.from('experiences').select('*').order('order_index'),
     supabase.from('services').select('*').order('order_index'),
     supabase.from('contact_links').select('*').order('order_index'),
+    getResumeUrl(supabase),
   ])
 
   return (
     <main>
       <Header />
-      <Hero profile={profile} technologies={technologies ?? []} />
+      <Hero profile={profile} technologies={technologies ?? []} resumeUrl={resumeUrl} />
       <Reveal><Projects projects={projects ?? []} /></Reveal>
       <Reveal delay={0.3}><GithubActivity githubUrl={contactLinks?.find((l) => l.url.includes('github.com'))?.url} /></Reveal>
       <Reveal delay={0.3}><Formations formations={formations ?? []} /></Reveal>
