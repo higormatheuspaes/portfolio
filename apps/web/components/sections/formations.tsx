@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { formationYear } from '@/lib/formation-year'
+import { UI, formationYear, langPath, type Lang } from '@/lib/i18n'
 
 type Formation = {
   id: string
@@ -13,9 +13,11 @@ type Formation = {
 
 type Props = {
   formations: Formation[]
+  lang: Lang
 }
 
-export default function Formations({ formations }: Props) {
+export default function Formations({ formations, lang }: Props) {
+  const ui = UI[lang]
   const [selected, setSelected] = useState<Formation | null>(null)
 
   if (formations.length === 0) return null
@@ -26,16 +28,16 @@ export default function Formations({ formations }: Props) {
   return (
     <section id="formations" style={{ padding: '80px 32px', maxWidth: '1100px', margin: '0 auto' }}>
       <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
-        FORMAÇÕES
+        {ui.formations.toUpperCase()}
       </p>
       <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: hasMore ? '8px' : '40px' }}>
-        Minha trajetória acadêmica
+        {ui.education}
       </h2>
 
       {hasMore && (
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <a href="/formations" style={{ fontSize: '13px', color: 'var(--primary)', border: '1px solid var(--border)', borderRadius: '999px', padding: '4px 16px' }}>
-            ver todas as formações →
+          <a href={langPath(lang, '/formations')} style={{ fontSize: '13px', color: 'var(--primary)', border: '1px solid var(--border)', borderRadius: '999px', padding: '4px 16px' }}>
+            {ui.allFormations}
           </a>
         </div>
       )}
@@ -57,10 +59,10 @@ export default function Formations({ formations }: Props) {
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)' }}
           >
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '15px', color: 'var(--text)', marginBottom: '6px' }}>{formation.title}</h3>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{formation.institution} · {formationYear(formation.year)}</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{formation.institution} · {formationYear(formation.year, lang)}</p>
             {formation.certificate_url && (
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--primary)', background: 'rgba(232,147,90,0.1)', borderRadius: '4px', padding: '2px 8px', display: 'inline-block', marginTop: '10px' }}>
-                ver certificado
+                {ui.certificate}
               </span>
             )}
           </div>
@@ -73,7 +75,7 @@ export default function Formations({ formations }: Props) {
             <div style={{ padding: '20px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '18px', color: 'var(--text)' }}>{selected.title}</h3>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{selected.institution} · {formationYear(selected.year)}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{selected.institution} · {formationYear(selected.year, lang)}</p>
               </div>
               <button onClick={() => setSelected(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '20px' }}>✕</button>
             </div>

@@ -18,6 +18,7 @@ const links = [
   { href: '/dashboard/experiences', label: 'Experiências' },
   { href: '/dashboard/services', label: 'Serviços' },
   { href: '/dashboard/contact', label: 'Contato' },
+  { href: '/dashboard/english', label: 'Inglês' },
   { href: '/dashboard/analytics', label: 'Analytics' },
 ]
 

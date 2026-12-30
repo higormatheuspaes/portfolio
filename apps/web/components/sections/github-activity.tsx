@@ -1,12 +1,16 @@
+import { UI, type Lang } from '@/lib/i18n'
+
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 
 type Props = {
   githubUrl: string | undefined
+  lang: Lang
 }
 
 const LEVELS = ['var(--border)', 'rgba(232,147,90,0.3)', 'rgba(232,147,90,0.5)', 'rgba(232,147,90,0.75)', 'var(--primary)']
 
-export default async function GithubActivity({ githubUrl }: Props) {
+export default async function GithubActivity({ githubUrl, lang }: Props) {
+  const ui = UI[lang]
   const user = githubUrl?.match(/github\.com\/([^/?#]+)/i)?.[1]
   if (!user) return null
 
@@ -21,14 +25,14 @@ export default async function GithubActivity({ githubUrl }: Props) {
   return (
     <section id="github" style={{ padding: '80px 32px', maxWidth: '1100px', margin: '0 auto' }}>
       <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
-        ATIVIDADE NO GITHUB
+        {ui.githubActivity}
       </p>
       <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '8px' }}>
-        {total.lastYear} contribuições no último ano
+        {ui.contributions(total.lastYear)}
       </h2>
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
         <a href={githubUrl} target="_blank" style={{ fontSize: '13px', color: 'var(--primary)', border: '1px solid var(--border)', borderRadius: '999px', padding: '4px 16px' }}>
-          ver perfil no GitHub →
+          {ui.githubProfile}
         </a>
       </div>
 
@@ -38,19 +42,19 @@ export default async function GithubActivity({ githubUrl }: Props) {
           {contributions.map((d) => (
             <span
               key={d.date}
-              title={`${d.count} contribuições em ${new Date(`${d.date}T00:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}`}
+              title={ui.contributionsOn(d.count, new Date(`${d.date}T00:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR', { timeZone: 'UTC' }))}
               style={{ background: LEVELS[d.level], borderRadius: '2px' }}
             />
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px', marginTop: '12px', fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-          menos
+          {ui.less}
           {LEVELS.map((c) => <span key={c} style={{ width: '10px', height: '10px', borderRadius: '2px', background: c }} />)}
-          mais
+          {ui.more}
         </div>
       </div>
       <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
-        Projetos pessoais. O trabalho na SCI fica em outra conta.
+        {ui.githubNote}
       </p>
     </section>
   )

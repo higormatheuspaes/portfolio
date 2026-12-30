@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Página não encontrada | Higor Math
 export default function NotFound() {
   return (
     <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Header />
+      <Header lang="pt" />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 32px 80px', textAlign: 'center' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', marginBottom: '8px', letterSpacing: '2px' }}>
           ERRO 404
@@ -23,7 +23,7 @@ export default function NotFound() {
           Voltar ao início
         </Link>
       </div>
-      <Footer />
+      <Footer lang="pt" />
     </main>
   )
 }

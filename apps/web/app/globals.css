@@ -118,3 +118,31 @@ section[id] {
     transition: none;
   }
 }
+
+/* Botão de idioma: o idioma atual fica aceso */
+.lang-button {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  transition: border-color 0.2s;
+}
+
+.lang-button:hover {
+  border-color: var(--primary);
+}
+
+.lang-button span {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.lang-button span[data-active='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { formationYear } from '@/lib/formation-year'
+import { UI, formationYear, type Lang } from '@/lib/i18n'
 
 type Formation = {
   id: string
@@ -11,7 +11,7 @@ type Formation = {
   certificate_url: string
 }
 
-export default function FormationsGrid({ formations }: { formations: Formation[] }) {
+export default function FormationsGrid({ formations, lang }: { formations: Formation[]; lang: Lang }) {
   const [selected, setSelected] = useState<Formation | null>(null)
 
   return (
@@ -33,10 +33,10 @@ export default function FormationsGrid({ formations }: { formations: Formation[]
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)' }}
           >
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '15px', color: 'var(--text)', marginBottom: '6px' }}>{formation.title}</h3>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{formation.institution} · {formationYear(formation.year)}</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{formation.institution} · {formationYear(formation.year, lang)}</p>
             {formation.certificate_url && (
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--primary)', background: 'rgba(232,147,90,0.1)', borderRadius: '4px', padding: '2px 8px', display: 'inline-block', marginTop: '10px' }}>
-                ver certificado
+                {UI[lang].certificate}
               </span>
             )}
           </div>
@@ -49,7 +49,7 @@ export default function FormationsGrid({ formations }: { formations: Formation[]
             <div style={{ padding: '20px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '18px', color: 'var(--text)' }}>{selected.title}</h3>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{selected.institution} · {formationYear(selected.year)}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>{selected.institution} · {formationYear(selected.year, lang)}</p>
               </div>
               <button onClick={() => setSelected(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '20px' }}>✕</button>
             </div>

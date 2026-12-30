@@ -2,10 +2,23 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { UI, langPath, switchPath, type Lang } from '@/lib/i18n'
 
 type NavLink = { label: string; href: string }
 
-export default function HeaderNav({ links }: { links: NavLink[] }) {
+function LanguageButton({ lang }: { lang: Lang }) {
+  const label = lang === 'pt' ? 'View site in English' : 'Ver site em português'
+
+  return (
+    <Link href={switchPath(usePathname())} scroll={false} hrefLang={lang === 'pt' ? 'en' : 'pt-BR'} aria-label={label} title={label} className="lang-button">
+      <span data-active={lang === 'pt'}>PT</span>
+      <span data-active={lang === 'en'}>EN</span>
+    </Link>
+  )
+}
+
+export default function HeaderNav({ links, lang }: { links: NavLink[]; lang: Lang }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
@@ -37,24 +50,28 @@ export default function HeaderNav({ links }: { links: NavLink[] }) {
       alignItems: 'center',
       justifyContent: 'space-between',
     }}>
-      <Link href="/" style={{ fontFamily: 'var(--font-title)', fontSize: '20px', fontWeight: 700, color: 'var(--text)', textDecoration: 'none' }}>
+      <Link href={langPath(lang, '/')} style={{ fontFamily: 'var(--font-title)', fontSize: '20px', fontWeight: 700, color: 'var(--text)', textDecoration: 'none' }}>
         Higor<span style={{ color: 'var(--primary)' }}>.</span>
       </Link>
 
       {!isMobile && (
-        <nav style={{ display: 'flex', gap: '32px' }}>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
           {links.map((link) => (
             <Link key={link.href} href={link.href} style={{ color: 'var(--text-muted)', fontSize: '14px', fontFamily: 'var(--font-body)', textDecoration: 'none' }}>
               {link.label}
             </Link>
           ))}
+          <LanguageButton lang={lang} />
         </nav>
       )}
 
       {isMobile && (
-        <button aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: '24px' }}>
-          {menuOpen ? '✕' : '☰'}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <LanguageButton lang={lang} />
+          <button aria-label={menuOpen ? UI[lang].closeMenu : UI[lang].openMenu} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: '24px' }}>
+            {menuOpen ? '✕' : '☰'}
+          </button>
+        </div>
       )}
 
       {isMobile && menuOpen && (

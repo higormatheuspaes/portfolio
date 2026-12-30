@@ -1,4 +1,5 @@
 import { Code, Database, Layers, Monitor, Server, Smartphone, Workflow, Wrench, type LucideIcon } from 'lucide-react'
+import { UI, type Lang } from '@/lib/i18n'
 
 // Os nomes precisam ser os mesmos da lista de ícones do painel admin
 const ICONS: Record<string, LucideIcon> = {
@@ -21,19 +22,20 @@ type Service = {
 
 type Props = {
   services: Service[]
+  lang: Lang
 }
 
-export default function Services({ services }: Props) {
+export default function Services({ services, lang }: Props) {
   if (services.length === 0) return null
 
   return (
     <section id="services" style={{ padding: '80px 32px', background: 'var(--surface)' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
-          SERVIÇOS
+          {UI[lang].services.toUpperCase()}
         </p>
         <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '48px' }}>
-          O que eu faço
+          {UI[lang].whatIDo}
         </h2>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,9 +1,11 @@
 import TechIcon from '@/components/tech-icon'
+import { UI, type Lang } from '@/lib/i18n'
 
 type Props = {
   description: string | null
   features: string | null
   stack: string | null
+  lang: Lang
 }
 
 const label = { fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--secondary)', letterSpacing: '1.5px', marginBottom: '6px' }
@@ -27,20 +29,21 @@ export function StackBadges({ stack }: { stack: string | null }) {
   )
 }
 
-export default function ProjectDetails({ description, features, stack }: Props) {
+export default function ProjectDetails({ description, features, stack, lang }: Props) {
+  const ui = UI[lang]
   const items = lines(features, '\n').map((l) => l.replace(/^[-•*]\s*/, ''))
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '20px' }}>
       {description && (
         <div>
-          <p style={label}>O QUE É</p>
+          <p style={label}>{ui.whatItIs}</p>
           <p style={{ ...text, whiteSpace: 'pre-wrap' }}>{description}</p>
         </div>
       )}
       {items.length > 0 && (
         <div>
-          <p style={label}>O QUE FOI FEITO</p>
+          <p style={label}>{ui.whatWasDone}</p>
           <ul style={{ ...text, paddingLeft: '18px', listStyle: 'disc' }}>
             {items.map((i) => <li key={i}>{i}</li>)}
           </ul>
@@ -48,7 +51,7 @@ export default function ProjectDetails({ description, features, stack }: Props) 
       )}
       {stack && (
         <div>
-          <p style={label}>TECNOLOGIAS</p>
+          <p style={label}>{ui.technologies}</p>
           <StackBadges stack={stack} />
         </div>
       )}

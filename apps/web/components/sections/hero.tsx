@@ -1,4 +1,5 @@
 import TechIcon from '@/components/tech-icon'
+import { UI, type Lang } from '@/lib/i18n'
 
 type Technology = {
   id: string
@@ -18,9 +19,12 @@ type Props = {
   profile: Profile | null
   technologies: Technology[]
   resumeUrl: string
+  lang: Lang
 }
 
-export default function Hero({ profile, technologies, resumeUrl }: Props) {
+export default function Hero({ profile, technologies, resumeUrl, lang }: Props) {
+  const ui = UI[lang]
+
   return (
     <section id="hero" className="hero-bg" style={{
       minHeight: '100vh',
@@ -62,7 +66,7 @@ export default function Hero({ profile, technologies, resumeUrl }: Props) {
           marginBottom: '8px',
           letterSpacing: '1px',
         }}>
-          Olá mundo! Meu nome é {profile?.name ?? 'Dev'} e sou
+          {ui.hello(profile?.name ?? 'Dev')}
         </p>
 
         <h1 style={{
@@ -132,10 +136,10 @@ export default function Hero({ profile, technologies, resumeUrl }: Props) {
               textDecoration: 'none',
             }}
           >
-            Baixar currículo
+            {ui.resume}
           </a>
           <a href="#projects" style={{ color: 'var(--text)', border: '1px solid var(--border)', background: 'var(--surface)', padding: '10px 24px', borderRadius: '8px', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
-            Ver projetos
+            {ui.seeProjects}
           </a>
         </div>
 

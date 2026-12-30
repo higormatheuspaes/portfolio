@@ -1,4 +1,6 @@
-export default function Footer() {
+import { UI, type Lang } from '@/lib/i18n'
+
+export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer style={{
       padding: '24px 32px',
@@ -6,7 +8,7 @@ export default function Footer() {
       textAlign: 'center',
     }}>
       <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)' }}>
-        © {new Date().getFullYear()} Higor Matheus · Feito com Next.js e Supabase
+        © {new Date().getFullYear()} Higor Matheus · {UI[lang].madeWith}
       </p>
     </footer>
   )

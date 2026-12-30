@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import { UI, formatPeriod, type Lang } from '@/lib/i18n'
 
 type Experience = {
   id: string
@@ -13,6 +14,7 @@ type Experience = {
 
 type Props = {
   experiences: Experience[]
+  lang: Lang
 }
 
 // Ignora acento, maiúsculas e espaços, para cargos da mesma empresa caírem no mesmo grupo
@@ -29,7 +31,7 @@ function groupByCompany(experiences: Experience[]) {
   return [...groups.entries()]
 }
 
-export default function Experiences({ experiences }: Props) {
+export default function Experiences({ experiences, lang }: Props) {
   const [open, setOpen] = useState<string | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
@@ -40,10 +42,10 @@ export default function Experiences({ experiences }: Props) {
   return (
     <section id="experiences" style={{ padding: '80px 32px', maxWidth: '1100px', margin: '0 auto' }}>
       <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--secondary)', textAlign: 'center', marginBottom: '8px', letterSpacing: '2px' }}>
-        EXPERIÊNCIAS
+        {UI[lang].experiences.toUpperCase()}
       </p>
       <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '32px', fontWeight: 700, color: 'var(--text)', textAlign: 'center', marginBottom: '48px' }}>
-        Onde já trabalhei
+        {UI[lang].whereIWorked}
       </h2>
 
       <div ref={listRef} style={{ maxWidth: '520px', margin: '0 auto', position: 'relative' }}>
@@ -79,7 +81,7 @@ export default function Experiences({ experiences }: Props) {
                       {exp.description && <span aria-hidden="true" className="exp-icon" style={{ color: 'var(--primary)', marginLeft: '8px', fontWeight: 400 }}>+</span>}
                     </span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-                      {exp.period.toLowerCase().replace(/\s+-\s+/g, ' – ')}
+                      {formatPeriod(exp.period, lang)}
                       {isCurrent(exp.period) && <span aria-hidden="true" style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: 'var(--support)', marginLeft: '8px', verticalAlign: '1px' }} />}
                     </span>
                   </>
