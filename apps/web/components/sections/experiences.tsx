@@ -52,6 +52,7 @@ export default function Experiences({ experiences }: Props) {
 
         {groupByCompany(experiences).map(([key, roles], i, all) => {
           const current = roles.some((r) => isCurrent(r.period))
+          const active = roles.some((r) => r.id === open)
 
           return (
             <div key={key} style={{ position: 'relative', paddingLeft: '36px', marginBottom: i === all.length - 1 ? 0 : '36px' }}>
@@ -62,9 +63,10 @@ export default function Experiences({ experiences }: Props) {
                 width: '14px',
                 height: '14px',
                 borderRadius: '50%',
-                background: current ? 'var(--primary)' : 'var(--bg)',
+                background: current || active ? 'var(--primary)' : 'var(--bg)',
                 border: '2px solid var(--primary)',
-                boxShadow: current ? '0 0 0 4px rgba(232,147,90,0.25)' : 'none',
+                boxShadow: current || active ? '0 0 0 4px rgba(232,147,90,0.25)' : '0 0 0 0 rgba(232,147,90,0)',
+                transition: 'background 0.3s, box-shadow 0.3s',
               }} />
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: '24px', color: 'var(--secondary)' }}>{roles[0].company}</p>
 
@@ -74,7 +76,7 @@ export default function Experiences({ experiences }: Props) {
                   <>
                     <span style={{ fontFamily: 'var(--font-title)', fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
                       {exp.role}
-                      {exp.description && <span aria-hidden="true" style={{ color: 'var(--primary)', marginLeft: '8px', fontWeight: 400 }}>{expanded ? '−' : '+'}</span>}
+                      {exp.description && <span aria-hidden="true" className="exp-icon" style={{ color: 'var(--primary)', marginLeft: '8px', fontWeight: 400 }}>+</span>}
                     </span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                       {exp.period.toLowerCase().replace(/\s+-\s+/g, ' – ')}
@@ -87,13 +89,15 @@ export default function Experiences({ experiences }: Props) {
                 if (!exp.description) return <div key={exp.id} style={row}>{heading}</div>
 
                 return (
-                  <div key={exp.id}>
+                  <div key={exp.id} className="exp-item" data-open={expanded}>
                     <button type="button" aria-expanded={expanded} aria-controls={`exp-${exp.id}`} onClick={() => setOpen(expanded ? null : exp.id)} style={{ ...row, background: 'none', border: 'none', cursor: 'pointer' }}>
                       {heading}
                     </button>
-                    <p id={`exp-${exp.id}`} hidden={!expanded} style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.7, wordBreak: 'break-word', whiteSpace: 'pre-line', paddingBottom: '10px' }}>
-                      {exp.description}
-                    </p>
+                    <div id={`exp-${exp.id}`} className="exp-panel">
+                      <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.7, wordBreak: 'break-word', whiteSpace: 'pre-line' }}>
+                        {exp.description}
+                      </p>
+                    </div>
                   </div>
                 )
               })}
