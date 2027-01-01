@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Footer from '@/components/sections/footer'
 import { UI, getTranslator, type Lang } from '@/lib/i18n'
+import { getGalleries } from '@/lib/project-images'
 import ProjectsGrid from '@/app/projects/projects-grid'
 
 export default async function ProjectsPage({ lang }: { lang: Lang }) {
@@ -13,6 +14,7 @@ export default async function ProjectsPage({ lang }: { lang: Lang }) {
     .order('order_index')
 
   const translate = await getTranslator(supabase, lang)
+  const galleries = await getGalleries(supabase, translate)
 
   return (
     <main lang={lang === 'en' ? 'en' : undefined} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -24,7 +26,7 @@ export default async function ProjectsPage({ lang }: { lang: Lang }) {
         <h1 style={{ fontFamily: 'var(--font-title)', fontSize: '40px', fontWeight: 700, color: 'var(--text)', marginBottom: '48px' }}>
           {ui.myProjects}
         </h1>
-        <ProjectsGrid projects={(projects ?? []).map((row) => translate(row, ['title', 'description', 'features']))} lang={lang} />
+        <ProjectsGrid projects={(projects ?? []).map((row) => ({ ...translate(row, ['title', 'description', 'features']), images: galleries.get(row.id) ?? [] }))} lang={lang} />
       </div>
       <Footer lang={lang} />
     </main>

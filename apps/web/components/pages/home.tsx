@@ -2,6 +2,7 @@ import { getResumeUrl } from '@/lib/resume'
 import { createClient } from '@/lib/supabase/server'
 import Header from '@/components/sections/header'
 import Hero from '@/components/sections/hero'
+import { getGalleries } from '@/lib/project-images'
 import Projects from '@/components/sections/projects'
 import GithubActivity from '@/components/sections/github-activity'
 import Formations from '@/components/sections/formations'
@@ -37,11 +38,13 @@ export default async function HomePage({ lang }: { lang: Lang }) {
     getTranslator(supabase, lang),
   ])
 
+  const galleries = await getGalleries(supabase, translate)
+
   return (
     <main lang={lang === 'en' ? 'en' : undefined}>
       <Header lang={lang} />
       <Hero profile={profile && translate(profile, ['role', 'bio'])} technologies={technologies ?? []} resumeUrl={resumeUrl} lang={lang} />
-      <Reveal><Projects projects={(projects ?? []).map((p) => translate(p, ['title', 'description', 'features']))} lang={lang} /></Reveal>
+      <Reveal><Projects projects={(projects ?? []).map((p) => ({ ...translate(p, ['title', 'description', 'features']), images: galleries.get(p.id) ?? [] }))} lang={lang} /></Reveal>
       <Reveal delay={0.3}><GithubActivity githubUrl={contactLinks?.find((l) => l.url.includes('github.com'))?.url} lang={lang} /></Reveal>
       <Reveal delay={0.3}><Formations formations={(formations ?? []).map((f) => translate(f, ['title', 'institution']))} lang={lang} /></Reveal>
       <Reveal delay={0.3}><Experiences experiences={(experiences ?? []).map((e) => translate(e, ['role', 'company', 'description']))} lang={lang} /></Reveal>

@@ -11,6 +11,14 @@ export type Project = {
   order_index: number
 }
 
+export type ProjectImage = {
+  id: string
+  project_id: string
+  url: string
+  caption: string | null
+  order_index: number
+}
+
 export type Formation = {
   id: string
   title: string

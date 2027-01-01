@@ -146,3 +146,233 @@ section[id] {
   background: var(--primary);
   color: var(--on-primary);
 }
+
+/* Janela do projeto e carrossel de imagens */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  color: var(--text);
+  max-width: none;
+  max-height: none;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.project-dialog {
+  width: min(860px, calc(100% - 32px));
+  max-height: 92dvh;
+  margin: auto;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.fullscreen-dialog {
+  width: 100vw;
+  height: 100dvh;
+  background: #0B0B0C;
+}
+
+.dialog-close,
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(17, 17, 19, 0.85);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.dialog-close {
+  top: 12px;
+  right: 12px;
+}
+
+.dialog-close:hover,
+.carousel-arrow:hover:enabled {
+  border-color: var(--primary);
+}
+
+.carousel-stage {
+  position: relative;
+  background: var(--bg);
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track button {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  cursor: zoom-in;
+}
+
+.carousel-track button:focus-visible {
+  outline-offset: -4px;
+}
+
+.carousel-track img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.carousel-arrow {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.carousel-prev {
+  left: 12px;
+}
+
+.carousel-next {
+  right: 12px;
+}
+
+.carousel-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.carousel-count {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--support);
+}
+
+.carousel-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.carousel-thumbs button {
+  flex: 0 0 92px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--bg);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.carousel-thumbs button:hover,
+.carousel-thumbs button[aria-current='true'] {
+  opacity: 1;
+}
+
+.carousel-thumbs button[aria-current='true'] {
+  border-color: var(--primary);
+}
+
+.carousel-thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.carousel[data-fullscreen='true'] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.carousel[data-fullscreen='true'] .carousel-stage {
+  flex: 1;
+  min-height: 0;
+  background: none;
+}
+
+.carousel[data-fullscreen='true'] .carousel-track,
+.carousel[data-fullscreen='true'] .carousel-track button,
+.carousel[data-fullscreen='true'] .carousel-track img {
+  height: 100%;
+}
+
+.carousel[data-fullscreen='true'] .carousel-track button {
+  cursor: zoom-out;
+}
+
+.carousel[data-fullscreen='true'] .carousel-track img {
+  aspect-ratio: auto;
+}
+
+.images-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(17, 17, 19, 0.85);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .carousel-info,
+  .carousel-thumbs {
+    padding-inline: 16px;
+  }
+
+  .carousel-thumbs button {
+    flex-basis: 72px;
+  }
+
+  /* No celular passa arrastando; em tela cheia as setas ficam embaixo */
+  .project-dialog .carousel-arrow {
+    display: none;
+  }
+
+  .fullscreen-dialog .carousel-arrow {
+    top: auto;
+    bottom: 12px;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-close,
+  .carousel-arrow,
+  .carousel-thumbs button {
+    transition: none;
+  }
+}

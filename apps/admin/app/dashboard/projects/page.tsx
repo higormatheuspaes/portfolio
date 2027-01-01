@@ -12,10 +12,10 @@ import ProjectsActions from './project-actions'
 
 export default async function ProjectsPage() {
   const supabase = await createClient()
-  const { data: projects } = await supabase
-    .from('projects')
-    .select('*')
-    .order('order_index')
+  const [{ data: projects }, { data: images }] = await Promise.all([
+    supabase.from('projects').select('*').order('order_index'),
+    supabase.from('project_images').select('*').order('order_index'),
+  ])
 
   return (
     <div>
@@ -62,7 +62,7 @@ export default async function ProjectsPage() {
                   )}
                 </TableCell>
                 <TableCell className="text-right">
-                  <ProjectsActions project={project} />
+                  <ProjectsActions project={project} images={images?.filter((image) => image.project_id === project.id)} />
                 </TableCell>
               </TableRow>
             ))}

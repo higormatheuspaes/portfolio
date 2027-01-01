@@ -7,6 +7,7 @@ const clean = (text: string) => text.replace(/\r\n/g, '\n').trim()
 const SOURCES = [
   { table: 'profile', label: 'Perfil', fields: ['role', 'bio'] },
   { table: 'projects', label: 'Projetos', fields: ['title', 'description', 'features'] },
+  { table: 'project_images', label: 'Legendas das imagens', fields: ['caption'] },
   { table: 'experiences', label: 'Experiências', fields: ['role', 'company', 'description'] },
   { table: 'formations', label: 'Formações', fields: ['title', 'institution'] },
   { table: 'services', label: 'Serviços', fields: ['title', 'description'] },
